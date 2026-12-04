@@ -1,0 +1,39 @@
+# keroway 標準 justfile（MoonBit リポジトリ向け: moon コマンドへの薄い委譲のみ）
+# AI エージェントは最初に `just --list` を叩く。
+
+default:
+    @just --list
+
+# 型検査
+build:
+    moon check
+
+# 全テスト（js 全体 + native はルートパッケージ限定。cmd/main が extern "js" を持つため）
+test:
+    moon test --target js
+    moon test --target native --package username/timeline-layout-lab
+
+# 整形と公開インターフェース（pkg.generated.mbti）の再生成。作業の最後に実行する
+fmt:
+    moon info
+    moon fmt
+
+# デモ用の JS 出力（demo/index.html は debug ビルドの固定パスを import する）
+demo-build:
+    moon build --target js
+
+# リポジトリルートで HTTP サーバーを起動し /demo/ を開く
+serve: demo-build
+    python3 -m http.server 8080
+
+# .github/workflows/ci.yml と同じ手順。Stop hook と lefthook の pre-push もこれを呼ぶ。
+# typos は CI では workflow-lint.yml（共有 reusable workflow）側で実行される。
+check:
+    moon check --deny-warn
+    moon fmt --check
+    moon info
+    git diff --exit-code -- '*.mbti'
+    moon test --target js
+    moon test --target native --package username/timeline-layout-lab
+    shellcheck .claude/hooks/post-stop-check.sh
+    typos

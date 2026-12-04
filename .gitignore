@@ -1,0 +1,27 @@
+.DS_Store
+_build/
+target/
+target
+.mooncakes/
+.moonagent/
+# Claude Code: shared configuration is tracked; local state stays private.
+# (agent-assets/templates/gitignore-claude.txt)
+.claude/*
+!.claude/settings.json
+!.claude/agents/
+!.claude/commands/
+!.claude/rules/
+!.claude/hooks/
+!.claude/skills/
+!.claude/claude-security-guidance.md
+!.claude/README.md
+.claude/settings.local.json
+.claude/worktrees/
+.claude/file-history/
+.claude/agent-memory/
+
+# Codex CLI / agent-assets symlink (~/.agents) / pi のローカル生成物
+# (agent-assets/templates/gitignore-other-harnesses.txt)
+.codex/
+/.agents
+.pi/

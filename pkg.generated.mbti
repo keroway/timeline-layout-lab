@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "username/timeline-layout-lab"
+
+// Values
+pub fn greedy(Array[Interval]) -> Array[Placement]
+
+pub fn greedy_csv(String) -> String
+
+pub fn layouts_csv(String) -> String
+
+pub fn preferred(Array[Interval]) -> Array[Placement]
+
+pub fn sample_intervals() -> Array[Interval]
+
+// Errors
+
+// Types and methods
+pub struct Interval {
+  id : String
+  start : Int32
+  end : Int32
+  preferred_lane : Int32
+}
+
+pub struct Placement {
+  id : String
+  lane : Int32
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,24 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  // 共有プリセット `github>keroway/.github` は Renovate(Mend App) が解決できないため
+  // （gleam-room#342 と同じ理由）、同等の設定をここへ直接書く。
+  // MoonBit(mooncakes) は Renovate の manager が無く、現時点で外部依存も無い。
+  // 追従対象は GitHub Actions のみ。MoonBit ツールチェーン版（ci.yml の
+  // MOONBIT_INSTALL_VERSION）は手動で更新する。
+  extends: [
+    "config:recommended",
+    "schedule:weekly",
+    ":semanticCommitTypeAll(chore)",
+  ],
+  timezone: "Asia/Tokyo",
+  labels: ["dependencies"],
+  prConcurrentLimit: 5,
+  packageRules: [
+    {
+      description: "GitHub Actions: マイナー / パッチはまとめて 1 PR にしてノイズを抑える（major は個別 PR）",
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "github-actions",
+    },
+  ],
+}

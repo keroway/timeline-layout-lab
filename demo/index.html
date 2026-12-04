@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Timeline layout laboratory</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 48rem; padding: 0 1rem; }
+      .timeline { border-left: 2px solid #20242a; display: grid; gap: .75rem; padding: .5rem 0 .5rem 1rem; }
+      .lane { display: flex; min-height: 2.25rem; position: relative; }
+      .event { background: #d9edff; border: 1px solid #1469a0; border-radius: .25rem; box-sizing: border-box; padding: .35rem .5rem; position: absolute; white-space: nowrap; }
+      code { background: #f2f4f7; padding: .1rem .25rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Timeline layout laboratory</h1>
+    <p>Two allocations for <code>fixtures/intervals.json</code>.</p>
+    <section><h2>Greedy allocation</h2><div class="timeline" aria-label="Greedy interval layout" id="greedy"></div></section>
+    <section><h2>Preferred lanes</h2><div class="timeline" aria-label="Preferred interval layout" id="preferred"></div></section>
+    <p id="status">Loading fixture and MoonBit layout engine…</p>
+    <script type="module">
+      const fixture = await fetch("../fixtures/intervals.json").then(response => response.json());
+      const ordered = fixture.intervals.toSorted((left, right) =>
+        left.start - right.start || left.end - right.end || left.id.localeCompare(right.id),
+      );
+      const byId = new Map(ordered.map(interval => [interval.id, interval]));
+      globalThis.layoutInput = () => ordered
+        .map(interval => [interval.id, interval.start, interval.end, interval.preferredLane].join(","))
+        .join(";");
+      globalThis.renderLayout = (result) => {
+        const [greedy, preferred] = result.split("|");
+        const render = (target, rows) => {
+          const timeline = document.querySelector(target);
+          const placements = rows.split(";").map(row => row.split(","));
+          const laneCount = Math.max(...placements.map(([, lane]) => Number(lane))) + 1;
+          const earliest = Math.min(...ordered.map(interval => interval.start));
+          const latest = Math.max(...ordered.map(interval => interval.end));
+          const range = latest - earliest;
+          for (let lane = 0; lane < laneCount; lane += 1) {
+            const laneElement = document.createElement("div");
+            laneElement.className = "lane";
+            for (const [id, assignedLane] of placements) {
+              if (Number(assignedLane) !== lane) continue;
+              const interval = byId.get(id);
+              const event = document.createElement("span");
+              event.className = "event";
+              event.style.left = `${((interval.start - earliest) / range) * 100}%`;
+              event.style.width = `${((interval.end - interval.start) / range) * 100}%`;
+              event.textContent = `${id} ${interval.start}–${interval.end}`;
+              laneElement.append(event);
+            }
+            timeline.append(laneElement);
+          }
+        };
+        render("#greedy", greedy);
+        render("#preferred", preferred);
+        document.querySelector("#status").textContent = "Rendered from the JSON fixture by the MoonBit layout engine.";
+      };
+      await import("../_build/js/debug/build/cmd/main/main.js");
+    </script>
+  </body>
+</html>

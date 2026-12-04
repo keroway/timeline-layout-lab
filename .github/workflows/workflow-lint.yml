@@ -1,0 +1,22 @@
+name: workflow-lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    # 更新手順: keroway/.github の該当ファイルの差分をレビューしたうえで、
+    # `gh api repos/keroway/.github/commits/main --jq .sha` で最新 SHA を取得し、
+    # 下記 SHA とコメントを同時に更新する（自動更新 bot 非対応のため手動運用）。
+    # @main のままだと、共有側の変更がレビューを経ずに全リポジトリへ即座に効く。
+    uses: keroway/.github/.github/workflows/reusable-workflow-lint.yml@f46116661fa12e4ff3911c40970cf0f8510e9823 # v1.0.0

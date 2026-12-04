@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # MoonBit は setup 用の公式 Action が無いため、公式インストーラに版を渡して固定する。
+      # 更新時はローカルの `moon version --all` の moonc 版と揃える（`+` は installer 側で %2B 化される）。
+      MOONBIT_INSTALL_VERSION: "1.0.0-rc1+3c0520448"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moonbit-install.sh"
+          bash "$RUNNER_TEMP/moonbit-install.sh" "$MOONBIT_INSTALL_VERSION"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Toolchain version
+        run: moon version --all
+
+      # justfile の `check` と同じ手順にすること（乖離するとローカルと CI の結果がずれる）。
+      - name: Check (deny warnings)
+        run: moon check --deny-warn
+
+      - name: Format check
+        run: moon fmt --check
+
+      # pkg.generated.mbti は moon info が再生成する。コミット漏れを検出する。
+      - name: Public interface is up to date
+        run: |
+          moon info
+          git diff --exit-code -- '*.mbti'
+
+      - name: Test (js)
+        run: moon test --target js
+
+      # cmd/main は extern "js" を持つ JS 専用パッケージなので native はルートパッケージ限定。
+      - name: Test (native)
+        run: moon test --target native --package username/timeline-layout-lab
+
+      - name: Shellcheck (post-stop-check.sh)
+        run: shellcheck .claude/hooks/post-stop-check.sh

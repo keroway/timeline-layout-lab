@@ -1,0 +1,93 @@
+# Explicit repository-level opt-in for shared Issue automation.
+# Copy to .github/agent-automation.yml and review before changing enabled.
+#
+# 読まれるフィールドはこの 9 つだけ（#184, #290, #347, #394, #425）。増やすときは、
+# **読む側を同時に書く**こと。読まれない設定は「効いているつもり」を作るだけで、
+# 実際には何も変えない。
+#
+#   enabled              cron / worktree 生成の opt-in 判定
+#                        （cron-repo-cycle.sh / ensure-worker-worktrees.sh）
+#   allow_merge          issue-sprint がマージしてよいか
+#   max_issues_per_cycle 1 サイクルで扱う issue 数の上限
+#   allow_codex_implementation Codex に issue **実装**（sprint）を委譲してよいか
+#   allow_codex_triage   Codex に**起票のみ**のモード（discover /
+#                        plans-to-issue）を委譲してよいか。**既定は許可**で、
+#                        `false` と明示したときだけ拒否する。ci-triage は
+#                        対象外（#315、Codex サンドボックスから GitHub API に
+#                        届かず Claude 固定）
+#   extra_exclusion_labels     無人ループの除外ラベルにこのリポジトリ固有の
+#                              ラベルを足す（repo-probe.sh / scheduled-issue-sprint.sh）
+#   allowed_tools         spawn-repo-session.sh が `claude -p --allowedTools` に
+#                        渡す許可動詞をこのリポジトリ用に**完全に置換する**
+#                        （キー省略 = 既定リスト。#347）
+#   allowed_tools_extra   allowed_tools と違い、既定リストへ**追記する**
+#                        （node 等をこのリポジトリだけ個別に許可したいときに
+#                        使う。既定8動詞+読み取り専用一手を全部コピーせずに
+#                        済む。#425）
+#   ci_failure_issue_deployed  keroway/.github#28 の reusable workflow
+#                        （`ci-failure-issue.yml`）を導入済みで、CI失敗時の
+#                        issue起票/更新が既に決定的に行われているか（#394）。
+#                        true にすると select-target.sh が ci-triage
+#                        （LLMセッションでのCI失敗解析）を候補から外す。
+#                        既定は false（従来どおり ci-triage を候補に含める）
+#
+# 実行間隔はここでは決まらない。横断ループのペースは Claude の利用枠の
+# 残量から決める（workspace-self-improve skill / claude-usage.sh）。
+# cron の起動間隔は launchd の設定側にある。
+enabled: false
+allow_merge: false
+max_issues_per_cycle: 1
+allow_codex_implementation: false
+
+# 起票のみのモード（discover / plans-to-issue）を Codex へ委譲するか。
+# 実装・commit・PR を作らないので既定は許可（このキーを省略 = 許可）。
+# Codex にリポジトリの中身を読ませたくない場合だけ `false` と書く。
+# ci-triage はこのキーに関わらず常に Claude 固定（#315）。
+allow_codex_triage: true
+
+# 無人ループが着手対象から外すラベルのうち、このリポジトリ固有の追加分（#290）。
+# 共通の canonical 6 件（needs-refinement / blocked / in-progress / needs-human /
+# needs-triage / needs-info）は常に除外されるので、ここには書かない。
+# 例: epic（親 issue を束ねるだけで直接実装しない）、
+#     deferred（着手時期が来ていない後続マイルストーン）。
+# キーごと省略してよい（その場合は canonical 6 件のみ）。
+extra_exclusion_labels: []
+
+# spawn-repo-session.sh が無人セッションへ渡す `--allowedTools` の許可動詞
+# （#347, #425）。既定（このキー省略時。`workspace_default_allowed_tools`、
+# scripts/lib/workspace.sh の単一定義）は
+#   Bash(just *) Bash(pnpm *) Bash(bun *) Bash(cargo *)
+#   Bash(gleam *) Bash(zig *) Bash(git *) Bash(gh *)
+#   Bash(ls *) Bash(cat *) Bash(head *) Bash(tail *) Bash(wc *)
+#   Bash(grep *) Bash(find *) Bash(jq *) Bash(echo *)
+#   Bash(mktemp *) Bash(rm -f *) Bash(cd *)
+#
+# **allowed_tools: は完全置換、allowed_tools_extra: は追記。** 17リポジトリ
+# へ個別にコピーさせるとドリフトするため、通常は追記の allowed_tools_extra
+# を使う。完全に絞りたい（秘密情報リポで既定より狭くしたい等）ときだけ
+# allowed_tools を書く。両方あれば allowed_tools（置換）が勝つ。
+#
+# allowed_tools_extra の例（node を使うリポジトリだけ個別に許可）:
+# allowed_tools_extra:
+#   - "Bash(node *)"
+#
+# allowed_tools の例（既定を絞りたい場合）:
+# allowed_tools:
+#   - "Bash(just *)"
+#   - "Bash(gh *)"
+#
+# deny-dangerous.sh（PreToolUse hook）は --allowedTools の可否と無関係に
+# 常に評価されるため、force push / reset --hard 等の防御はここで何を
+# 許可しても変わらず効く。破壊的操作を許可リストに書いても安全網は外れない。
+# `for` / `bash -c` / `sh -c` のようなシェルの複合実行動詞は既定に含めない
+# ── allowlist は先頭語でしか照合しないため、これらを足すと内側のコマンドが
+# 素通りしてallowlistそのものが無意味化する。同じ理由でリポジトリ側にも
+# 足さないこと。
+
+# keroway/.github#28 の reusable workflow（`.github/workflows/ci-failure-issue.yml`）
+# を導入済みで、CI失敗時のissue起票/更新が既にGitHub Actions側で決定的に
+# 行われている場合だけ true にする（#394）。true にすると select-target.sh が
+# ci-triage（LLMセッションでのCI失敗解析）をこのリポジトリの候補から外す
+# — 起票/更新はreusable workflowの役目になり、LLMは不要になるため。
+# workflowを導入していないのに true にすると、CI失敗が誰にも拾われなくなる。
+ci_failure_issue_deployed: false

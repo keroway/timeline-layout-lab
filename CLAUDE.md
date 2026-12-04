@@ -1,0 +1,84 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## 位置づけ
+
+[MoonBit](https://docs.moonbitlang.com) で年表の区間を決定的にレーン配置する小さな実験プロジェクト。
+`timeline-dsl`（Rust 製の DSL 本体、隣接リポジトリ）のレイアウト検討用で、DSL のパーサー・SVG レンダラー・
+既存製品のソースはここでは扱わない。
+次段階の予定は、`tdsl build --pretty` の JSON を fixture 形式へ変換する読み取り専用アダプターの追加と、
+同じ fixture に対する native / JS のテスト結果比較。
+
+## コマンド
+
+```sh
+moon check                                                          # 型検査
+moon test --target js                                               # 全テスト（既定ターゲット）
+moon test --target native --package username/timeline-layout-lab    # native はルートパッケージ限定
+moon test --target js -p username/timeline-layout-lab -f timeline-layout-lab_test.mbt -i 0   # 単一テスト（ファイル内の 0 始まり index）
+moon test --update                                                  # スナップショット更新
+moon build --target js                                              # デモ用の JS 出力
+python3 -m http.server 8080                                         # リポジトリルートで起動し /demo/ を開く
+moon info && moon fmt                                               # 作業の最後に必ず実行
+```
+
+- native テストに `--package` が要るのは、`cmd/main` が `extern "js"` を持つ JS 専用パッケージだから。
+- `moon info` は `pkg.generated.mbti`（公開インターフェース）を再生成する。手で編集しない。
+  差分が出なければ外部から見える変更は無い。差分が出たら意図どおりか確認する。
+- `moon ide`（`peek-def` / `outline` / `find-references`）でコードを辿れる。
+- 完了前の検証は `just check`（`.github/workflows/ci.yml` と同じ手順 + shellcheck + typos）。
+  `just --list` で他のタスクも見られる。`moon` は公式インストーラで `~/.moon/bin` に入る。
+- CI のツールチェーン版は `ci.yml` の `MOONBIT_INSTALL_VERSION` で固定している（Renovate 非対応、手動更新）。
+- Stop hook（`.claude/hooks/post-stop-check.sh`）は `.mbt` / `moon.*` / `fixtures/` の変更時に
+  check / fmt --check / test を回す。一時停止は `TIMELINE_LAYOUT_LAB_SKIP_STOP_HOOK=1`。
+- lefthook は pre-commit（gitleaks / fmt / typos / shellcheck / actionlint）と pre-push（`just check`）。
+  クローン後に `lefthook install` が要る。
+- osv-scan は置いていない。外部依存が無く、osv-scanner は MoonBit(mooncakes) に未対応のため。
+  `moon add` で依存を足すときに再検討する。
+- `.github/agent-automation.yml` は `enabled: false`（横断セルフ改善ループの対象外）。
+
+## アーキテクチャ
+
+データは次の順に流れる。境界が 3 つあり、それぞれ契約が違う。
+
+1. **`fixtures/intervals.json`** — `TimelineIr` 全体ではなく、表示検討に必要な区間だけを正規化した
+   アダプター境界（`adapter: "timeline-ir-subset-v1"`）。
+2. **`demo/index.html`（JS 側アダプター）** — fixture を読み、`(start, end, id)` の昇順に並べ、
+   `id,start,end,preferredLane` を `;` で連結した行文字列に変換して `globalThis.layoutInput` で渡す。
+   結果は `globalThis.renderLayout` で受け取って描画する。
+3. **`cmd/main/main.mbt`** — 上記 2 つのグローバル関数を `extern "js"` で呼ぶだけの実行可能パッケージ。
+   ロジックは持たない。
+4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体と、文字列境界 `layouts_csv`。
+   戻り値は `<greedy の行>|<preferred の行>`、各行は `id,lane` を `;` で連結したもの。
+
+守るべき契約:
+
+- **並べ替えはアダプター側の責務。** `greedy` は入力が `(start, end, id)` 昇順である前提で、自分では
+  並べ替えない。全バックエンドで同じ入力から同じ出力を得るための決定で、MoonBit 側にソートを足さない。
+- **端点が接するだけの区間は同じレーンを再利用する**（`lane_ends[lane] > interval.start` の厳密不等号）。
+- **文字列境界に区切り文字のエスケープは無い。** `id` に `,` `;` `|` を含められない。
+  数値のパース失敗は黙って `0` になる。
+- **デモは debug ビルドの固定パスを import する**（`_build/js/debug/build/cmd/main/main.js`）。
+  `--release` でビルドしたりパッケージ構成を変えたりしたら `demo/index.html` も合わせる。
+  fixture を `../fixtures/` で fetch するので、HTTP サーバーはリポジトリルートで起動する。
+- `sample_intervals()` と `fixtures/intervals.json` は区間は同じだが `preferredLane` が違う
+  （fixture は gamma=2, delta=0）。テストは前者、デモは後者を使う。
+
+## MoonBit の規約
+
+- コードは `///|` で区切るブロック単位。ブロックの順序は意味を持たないので、ブロックごとに独立して扱える。
+- パッケージはディレクトリ単位で、各ディレクトリの `moon.pkg` が依存を宣言する。
+  ブラックボックステストは `_test.mbt`、ホワイトボックステストは `_wbtest.mbt`。
+- 非推奨にしたブロックは各ディレクトリの `deprecated.mbt` に寄せる。
+- 安定した結果には `assert_eq` か `assert_true(pattern is Pattern(...))` を使う。
+  構造をまるごと記録するスナップショットテストでは `Show` ではなく `Debug` を derive して
+  `debug_inspect` を使う。
+- 未カバー箇所は `moon coverage analyze > uncovered.log` で確認できる。
+
+## 注意点
+
+- モジュール名は `moon new` の雛形のまま `username/timeline-layout-lab`。`moon.mod`、`cmd/main/moon.pkg` の
+  import、`--package` 引数、`pkg.generated.mbti` に現れるので、改名するときは全部そろえる。
+- `README.md` は `README.mbt.md` への symlink。編集は `README.mbt.md` 側で行う。
+- `AGENTS.md` はこのファイルへの symlink（ワークスペース共通ルール）。
