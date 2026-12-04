@@ -19,7 +19,7 @@ moon test --target native --package username/timeline-layout-lab    # native は
 moon test --target js -p username/timeline-layout-lab -f timeline-layout-lab_test.mbt -i 0   # 単一テスト（ファイル内の 0 始まり index）
 moon test --update                                                  # スナップショット更新
 moon build --target js                                              # デモ用の JS 出力
-python3 -m http.server 8080                                         # リポジトリルートで起動し /demo/ を開く
+python3 -m http.server 8080 --bind 127.0.0.1                                         # リポジトリルートで起動し /demo/ を開く
 moon info && moon fmt                                               # 作業の最後に必ず実行
 ```
 

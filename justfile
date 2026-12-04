@@ -24,7 +24,7 @@ demo-build:
 
 # リポジトリルートで HTTP サーバーを起動し /demo/ を開く
 serve: demo-build
-    python3 -m http.server 8080
+    python3 -m http.server 8080 --bind 127.0.0.1
 
 # .github/workflows/ci.yml と同じ手順。Stop hook と lefthook の pre-push もこれを呼ぶ。
 # typos は CI では workflow-lint.yml（共有 reusable workflow）側で実行される。
