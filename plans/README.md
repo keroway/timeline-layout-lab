@@ -13,9 +13,10 @@
 - **比べる単位は本体の「レーン内のサブ行」。** 本体の `lane` は DSL で宣言する意味的なグループで、
   重なり回避はレーンごとに行われる。lab の「レーン」はこのサブ行に相当するので、入力モデルを
   本体に揃える（レーン・出現順・小数年座標）。
-- **行数は改善対象にしない。** 開始順の貪欲法は区間グラフ彩色で最適で、行数は常に最大同時重なり数に
-  一致する。比べるのは「編集安定性」「意図した行の尊重」「見た目」で、行数は他戦略の悪化分を測る
-  ためだけに使う。
+- **行数は改善対象にしない。** 開始順の貪欲法は区間グラフ彩色で最適で、正の長さの区間だけなら行数は
+  最大同時重なり数に一致する。長さゼロの区間（本体は `end.max(start)` で作りうる）はこの等式から外れる
+  （例: `[0,2)` と `[1,1)` で 2 行を使うが、半開区間の最大同時重なり数は 1）ため、別に評価する。
+  比べるのは「編集安定性」「意図した行の尊重」「見た目」で、行数は他戦略の悪化分を測るためだけに使う。
 - **決定性の保証は維持する。** 並べ替えはアダプター側の責務という既存契約を守り、全戦略で
   native / js の出力一致を CI で検査する。
 
@@ -23,16 +24,16 @@
 
 | 段階 | Issue | 内容 | 依存 | 状態 |
 |---|---|---|---|---|
-| 1 | #2 | 入力モデルを本体に揃え fixture v2 と JSON 境界へ移行 | なし | TODO |
-| 2 | #3 | 基準線 `baseline_549`（本体 #549 と同等） | #2 | TODO |
-| 3 | #4 | tdsl IR → fixture アダプターと実データコーパス | #2 | TODO |
-| 4 | #5 | native / js 比較ハーネス（CI） | #3（#4） | TODO |
-| 5 | #6 | 決定的な摂動版の生成 | #2 | TODO |
-| 6 | #7 | 評価指標と比較表 `just report` | #3, #6 | TODO |
-| 7 | #8 | 戦略 `preferred_first` | #3, #7 | TODO |
-| 8 | #9 | 戦略 `longest_first` / `incremental` | #3, #6, #7 | TODO |
-| 9 | #10 | デモで戦略と指標を比較表示 | #7, #8, #9 | TODO |
-| 10 | #11 | 結果のまとめと本体への提案可否 | #7, #8, #9 | TODO |
+| 1 | [#2](https://github.com/keroway/timeline-layout-lab/issues/2) | 入力モデルを本体に揃え fixture v2 と JSON 境界へ移行 | なし | TODO |
+| 2 | [#3](https://github.com/keroway/timeline-layout-lab/issues/3) | 基準線 `baseline_549`（本体 #549 と同等） | #2 | TODO |
+| 3 | [#4](https://github.com/keroway/timeline-layout-lab/issues/4) | tdsl IR → fixture アダプターと実データコーパス | #2 | TODO |
+| 4 | [#5](https://github.com/keroway/timeline-layout-lab/issues/5) | native / js 比較ハーネス（CI） | #3（#4） | TODO |
+| 5 | [#6](https://github.com/keroway/timeline-layout-lab/issues/6) | 決定的な摂動版の生成 | #2 | TODO |
+| 6 | [#7](https://github.com/keroway/timeline-layout-lab/issues/7) | 評価指標と比較表 `just report` | #3, #6 | TODO |
+| 7 | [#8](https://github.com/keroway/timeline-layout-lab/issues/8) | 戦略 `preferred_first` | #3, #7 | TODO |
+| 8 | [#9](https://github.com/keroway/timeline-layout-lab/issues/9) | 戦略 `longest_first` / `incremental` | #3, #6, #7 | TODO |
+| 9 | [#10](https://github.com/keroway/timeline-layout-lab/issues/10) | デモで戦略と指標を比較表示 | #7, #8, #9 | TODO |
+| 10 | [#11](https://github.com/keroway/timeline-layout-lab/issues/11) | 結果のまとめと本体への提案可否 | #7, #8, #9 | TODO |
 
 状態は TODO / IN PROGRESS / DONE / BLOCKED（理由を一行）/ REJECTED（理由を一行）。
 
