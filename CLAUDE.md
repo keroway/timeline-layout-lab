@@ -7,8 +7,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 [MoonBit](https://docs.moonbitlang.com) で年表の区間を決定的にレーン配置する小さな実験プロジェクト。
 `timeline-dsl`（Rust 製の DSL 本体、隣接リポジトリ）のレイアウト検討用で、DSL のパーサー・SVG レンダラー・
 既存製品のソースはここでは扱わない。
-次段階の予定は、`tdsl build --pretty` の JSON を fixture 形式へ変換する読み取り専用アダプターの追加と、
-同じ fixture に対する native / JS のテスト結果比較。
+実験の目的・順序・状態は [`plans/README.md`](plans/README.md) が正本（各段階の仕様は Issue 本文）。
+本体のサブ行配置（keroway/timeline-dsl#549）を基準線として再現し、別の配置戦略と比べる。
 
 ## コマンド
 

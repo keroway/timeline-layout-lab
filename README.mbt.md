@@ -13,4 +13,4 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 `demo/index.html` は fixture を読み込み、正規化行に変換して MoonBit の JS 出力へ渡し、返った greedy と preferred の配置を表示します。年は負値も扱える座標計算です。
 
-最初の実験では Timeline DSL のパーサー、SVG レンダラー、既存製品のソースは扱いません。次段階では、`tdsl build --pretty` の JSON をこの fixture 形式に変換する読み取り専用アダプターを追加し、同じ fixture に対する native と JS のテスト結果を比較します。
+最初の実験では Timeline DSL のパーサー、SVG レンダラー、既存製品のソースは扱いません。次の段階の計画（本体のサブ行配置を基準線に、別の配置戦略を比べる）は [`plans/README.md`](plans/README.md) にあります。
