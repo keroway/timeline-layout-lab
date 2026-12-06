@@ -25,6 +25,10 @@ moon info && moon fmt                                               # 作業の�
 
 - native テストに `--package` が要るのは、`cmd/main` と `cmd/ir2fixture` が `extern "js"` を持つ JS 専用パッケージだから。
   ライブラリパッケージ（ルートと `adapter/`）を足したら `justfile` と `ci.yml` の native テストにも足す。
+- `just compare` は全 fixture × 全戦略（＋摂動版）の配置を native と js で出力し、バイト一致を確認する
+  （`just check` と CI にも入っている）。出力は `_build/compare/` に残る。
+- `harness/moon.pkg` と `harness/fixture_list.mbt` は `scripts/sync-harness.sh` が `fixtures/**/*.json` から
+  生成する。fixture を足したら `scripts/sync-harness.sh`（`just fixtures` も最後に実行する）を回してコミットする。
 - `just fixtures` は隣接の `../timeline-dsl/examples/*.tdsl` を `tdsl build --offline` で変換し
   `fixtures/corpus/` を作り直す（`tdsl` と `node` が要る）。手で編集しない。
 - `moon info` は `pkg.generated.mbti`（公開インターフェース）を再生成する。手で編集しない。
@@ -90,6 +94,9 @@ moon info && moon fmt                                               # 作業の�
 - **デモは debug ビルドの固定パスを import する**（`_build/js/debug/build/cmd/main/main.js`）。
   `--release` でビルドしたりパッケージ構成を変えたりしたら `demo/index.html` も合わせる。
   fixture を `../fixtures/` で fetch するので、HTTP サーバーはリポジトリルートで起動する。
+- **全戦略は native / js で同じ出力を返す。** `harness/` が全 fixture をビルド時に埋め込み、`cmd/compare`
+  （バックエンド非依存の実行可能パッケージ）が `strategy lane id level` を 1 行ずつ出す。戦略を足したら
+  `harness/harness.mbt` の `strategy_lines` にも足す。
 - `sample_intervals()` と `fixtures/intervals.json` は `main` レーンの区間は同じだが `preferredLevel` が違い
   （fixture は gamma=2, delta=0）、fixture には小数年の `side` レーンもある。
 

@@ -57,5 +57,12 @@ jobs:
           moon test --target native --package username/timeline-layout-lab
           moon test --target native --package username/timeline-layout-lab/adapter
 
+      # harness/ は fixtures/ から生成する。生成漏れを検出してから native と js の配置を比べる。
+      - name: Compare native and js layouts
+        run: |
+          scripts/sync-harness.sh
+          git diff --exit-code -- harness/
+          scripts/compare.sh
+
       - name: Shellcheck
-        run: shellcheck .claude/hooks/post-stop-check.sh scripts/build-corpus.sh
+        run: shellcheck .claude/hooks/post-stop-check.sh scripts/*.sh
