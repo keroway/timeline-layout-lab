@@ -9,11 +9,17 @@ import {
 // Values
 pub fn baseline_549(Array[Interval]) -> Array[Placement]
 
+pub fn compare_intervals(Interval, Interval) -> Int32
+
 pub let fixture_adapter : String
 
 pub fn layouts_json(String) -> String
 
 pub fn parse_fixture(StringView) -> Array[Interval] raise FixtureError
+
+pub fn perturb(Array[Interval], PerturbationKind, UInt32) -> Perturbation?
+
+pub fn perturbations(Array[Interval], UInt32, Int32) -> Array[Perturbation]
 
 pub fn preferred(Array[Interval]) -> Array[Placement]
 
@@ -37,6 +43,22 @@ pub(all) struct Interval {
   end : Double
   preferred_level : Int32?
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Perturbation {
+  kind : PerturbationKind
+  target : String
+  intervals : Array[Interval]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PerturbationKind {
+  Add
+  Remove
+  Extend
+  Shorten
+}
+pub impl Show for PerturbationKind
 
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct Placement {
