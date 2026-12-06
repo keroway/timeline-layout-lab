@@ -25,7 +25,7 @@ demo-build:
 
 # timeline-dsl/examples を tdsl build --offline で fixture v2 に変換し fixtures/corpus/ に書く
 fixtures timeline_dsl="../timeline-dsl": demo-build
-    scripts/build-corpus.sh {{timeline_dsl}}
+    scripts/build-corpus.sh {{quote(timeline_dsl)}}
 
 # リポジトリルートで HTTP サーバーを起動し /demo/ を開く
 serve: demo-build

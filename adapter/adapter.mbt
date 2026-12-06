@@ -101,7 +101,11 @@ fn year_field(
   path : String,
   name : String,
 ) -> Int64 raise IrError {
-  guard fields.get(name) is Some(Number(value, ..)) && integer(value) else {
+  // Stay within the exactly representable integers so `to_int64` never
+  // saturates an out-of-range year into a wrong but valid-looking one.
+  guard fields.get(name) is Some(Number(value, ..)) &&
+    integer(value) &&
+    value.abs() <= 9007199254740991.0 else {
     raise IrError("\{path}.\{name} must be an integer year")
   }
   value.to_int64()

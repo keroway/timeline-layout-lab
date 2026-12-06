@@ -130,6 +130,12 @@ test "malformed IR raises instead of guessing" {
   )
   assert_eq(
     ir_error(
+      "{\"items\":[{\"type\":\"span\",\"id\":\"s\",\"lane\":\"x\",\"start\":1,\"end\":1e20}]}",
+    ),
+    "items[0].end must be an integer year",
+  )
+  assert_eq(
+    ir_error(
       "{\"items\":[{\"type\":\"span\",\"id\":\"s\",\"lane\":\"x\",\"start\":1,\"end\":2,\"end_month\":300}]}",
     ),
     "items[0].end_month must be an integer in 0..=255",
