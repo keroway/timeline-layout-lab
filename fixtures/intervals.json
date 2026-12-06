@@ -1,10 +1,12 @@
 {
-  "adapter": "timeline-ir-subset-v1",
-  "ordering": ["start", "end", "id"],
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
   "intervals": [
-    { "id": "alpha", "start": 0, "end": 5, "preferredLane": 0 },
-    { "id": "beta", "start": 2, "end": 7, "preferredLane": 1 },
-    { "id": "gamma", "start": 5, "end": 9, "preferredLane": 2 },
-    { "id": "delta", "start": 8, "end": 11, "preferredLane": 0 }
+    { "id": "alpha", "lane": "main", "order": 0, "start": 0, "end": 5, "preferredLevel": 0 },
+    { "id": "beta", "lane": "main", "order": 1, "start": 2, "end": 7, "preferredLevel": 1 },
+    { "id": "gamma", "lane": "main", "order": 2, "start": 5, "end": 9, "preferredLevel": 2 },
+    { "id": "delta", "lane": "main", "order": 3, "start": 8, "end": 11, "preferredLevel": 0 },
+    { "id": "epsilon", "lane": "side", "order": 4, "start": 1.5, "end": 6.25, "preferredLevel": null },
+    { "id": "zeta", "lane": "side", "order": 5, "start": 3.75, "end": 9.5 }
   ]
 }

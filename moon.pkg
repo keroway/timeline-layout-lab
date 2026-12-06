@@ -1,3 +1,13 @@
 import {
-  "moonbitlang/core/string",
+  "moonbitlang/core/json",
 }
+
+options(
+  "pre-build": [
+    {
+      "input": "fixtures/intervals.json",
+      "output": "fixture_embed.mbt",
+      "command": ":embed -i $input -o $output --name fixture_intervals_json",
+    },
+  ],
+)

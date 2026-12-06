@@ -8,5 +8,5 @@ extern "js" fn render_layout(result : String) -> Unit =
 
 ///|
 fn main {
-  render_layout(@layout.layouts_csv(layout_input()))
+  render_layout(@layout.layouts_json(layout_input()))
 }
