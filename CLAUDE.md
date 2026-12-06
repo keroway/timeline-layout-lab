@@ -64,17 +64,18 @@ moon info && moon fmt                                               # 作業の�
    アダプター境界（`adapter: "timeline-ir-subset-v2"`）。各区間は `id`・`lane`（DSL の意味的なレーン）・
    `order`（IR 上の出現順）・`start` / `end`（小数年）・任意の `preferredLevel`（レーン内の希望サブ行、
    省略か `null` で希望なし）を持つ。
-2. **`demo/index.html`（JS 側アダプター）** — fixture を読み、`(lane, start, end, order)` の昇順に並べ
-   （`lane` は UTF-16 コード単位で比較）、並べ替えた fixture を JSON 文字列のまま `globalThis.layoutInput` で渡す。
-   結果は `globalThis.renderLayout` で JSON 文字列として受け取って描画する。
-3. **`cmd/main/main.mbt`** — 上記 2 つのグローバル関数を `extern "js"` で呼ぶだけの実行可能パッケージ。
-   ロジックは持たない。
+2. **`demo/index.html`** — fixture も並べ替えも持たない表示専用ページ。`globalThis.layoutLab(fixture, perturbation)`
+   が返す JSON（fixture 一覧・摂動版一覧・戦略ごとの配置と指標・編集で動いた区間）を描画し、fixture と摂動版を
+   選ぶたびに呼び直す。
+3. **`cmd/main/main.mbt`** — `@harness.demo_json` を `extern "js"` で `globalThis.layoutLab` に公開するだけの
+   実行可能パッケージ。ロジックは持たない。`demo_json`（`harness/demo.mbt`）は `harness/` に埋め込んだ全 fixture
+   （並べ替え契約を満たした状態でコミットされている）を使う。
 4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体（本体 #549 を再現した基準線 `baseline_549`、希望の行を制約付きで尊重する
    `preferred_first`、編集安定性を狙う `longest_first` / `incremental`。後の 3 つは `rows.mbt` の
    疎な行管理を共有する）、
    fixture の読み取り `parse_fixture`、JSON 境界 `layouts_json`。戻り値は
    `strategies()` の戦略名ごとの `[{id, level}...]`（入力順。例 `{"baseline_549": [...], "preferred_first": [...]}`）か、
-   不正入力なら `{"error": "..."}`。デモはこのキーを順に描画する。
+   不正入力なら `{"error": "..."}`（JS 側で並べ替えた fixture を渡す境界。現在のデモは `demo_json` を使う）。
    `level` はレーン内のサブ行（本体の `assign_bar_stack_levels` が割り当てるもの）。
 
 守るべき契約:
@@ -98,7 +99,8 @@ moon info && moon fmt                                               # 作業の�
   スナップショットテストがバックエンド間の一致を保証する。
 - **デモは debug ビルドの固定パスを import する**（`_build/js/debug/build/cmd/main/main.js`）。
   `--release` でビルドしたりパッケージ構成を変えたりしたら `demo/index.html` も合わせる。
-  fixture を `../fixtures/` で fetch するので、HTTP サーバーはリポジトリルートで起動する。
+  `../_build/` を相対パスで import するので、HTTP サーバーはリポジトリルートで起動する。
+  fixture はビルドに埋め込まれるので、fixture を変えたら `moon build --target js` し直す（`just serve` が行う）。
 - **全戦略は native / js で同じ出力を返す。** `harness/` が全 fixture をビルド時に埋め込み、`cmd/compare`
   （バックエンド非依存の実行可能パッケージ）が `strategy lane id level` を 1 行ずつ出す。
 - **戦略は `strategies()`（`metrics.mbt`）に `Strategy` として登録する。** 前回の配置を使わない戦略は

@@ -32,7 +32,7 @@
 | 6 | [#7](https://github.com/keroway/timeline-layout-lab/issues/7) | 評価指標と比較表 `just report` | #3, #6 | DONE |
 | 7 | [#8](https://github.com/keroway/timeline-layout-lab/issues/8) | 戦略 `preferred_first` | #3, #7 | DONE |
 | 8 | [#9](https://github.com/keroway/timeline-layout-lab/issues/9) | 戦略 `longest_first` / `incremental` | #3, #6, #7 | DONE |
-| 9 | [#10](https://github.com/keroway/timeline-layout-lab/issues/10) | デモで戦略と指標を比較表示 | #7, #8, #9 | TODO |
+| 9 | [#10](https://github.com/keroway/timeline-layout-lab/issues/10) | デモで戦略と指標を比較表示 | #7, #8, #9 | DONE |
 | 10 | [#11](https://github.com/keroway/timeline-layout-lab/issues/11) | 結果のまとめと本体への提案可否 | #7, #8, #9 | TODO |
 
 状態は TODO / IN PROGRESS / DONE / BLOCKED（理由を一行）/ REJECTED（理由を一行）。

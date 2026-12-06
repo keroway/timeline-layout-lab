@@ -1,12 +1,9 @@
 ///|
-extern "js" fn layout_input() -> String =
-  #|() => globalThis.layoutInput()
-
-///|
-extern "js" fn render_layout(result : String) -> Unit =
-  #|(result) => globalThis.renderLayout(result)
+/// Publish `@harness.demo_json` to the page as `globalThis.layoutLab`.
+extern "js" fn expose(demo : (String, Int32) -> String) -> Unit =
+  #|(demo) => { globalThis.layoutLab = demo; }
 
 ///|
 fn main {
-  render_layout(@layout.layouts_json(layout_input()))
+  expose(@harness.demo_json)
 }

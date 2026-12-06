@@ -6,81 +6,148 @@
     <link rel="icon" href="data:,">
     <title>Timeline layout laboratory</title>
     <style>
-      body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 48rem; padding: 0 1rem; }
-      h3 { font-size: 1rem; margin: 1rem 0 .25rem; }
-      .timeline { border-left: 2px solid #20242a; display: grid; gap: .75rem; padding: .5rem 0 .5rem 1rem; }
-      .lane { display: flex; min-height: 2.25rem; position: relative; }
-      .event { background: #d9edff; border: 1px solid #1469a0; border-radius: .25rem; box-sizing: border-box; padding: .35rem .5rem; position: absolute; white-space: nowrap; }
+      body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 110rem; padding: 0 1rem; color: #20242a; }
+      .controls { align-items: end; display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+      .controls label { display: grid; font-size: .85rem; gap: .25rem; }
+      .controls select { font: inherit; padding: .25rem; }
+      .legend { display: flex; flex-wrap: wrap; font-size: .85rem; gap: 1rem; }
+      .legend span::before { border: 1px solid; border-radius: .2rem; content: ""; display: inline-block; height: .8rem; margin-right: .35rem; vertical-align: -.1rem; width: 1.4rem; }
+      .legend .plain::before { background: #d9edff; border-color: #1469a0; }
+      .legend .moved::before { background: #ffd8b0; border-color: #c2410c; }
+      .legend .edited::before { background: #d3f5d3; border-color: #15803d; border-style: dashed; }
+      .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); }
+      .strategy { border: 1px solid #d0d5dd; border-radius: .5rem; padding: .75rem 1rem; }
+      .strategy h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+      .metrics { display: grid; font-size: .8rem; gap: .1rem 1rem; grid-template-columns: repeat(2, auto 1fr); margin: 0 0 .75rem; }
+      .metrics dt { color: #5b6472; }
+      .metrics dd { font-variant-numeric: tabular-nums; margin: 0; }
+      h3 { font-size: .85rem; margin: .75rem 0 .25rem; }
+      .timeline { border-left: 2px solid #20242a; display: grid; gap: .35rem; padding: .25rem 0 .25rem .5rem; }
+      .level { min-height: 1.6rem; position: relative; }
+      .bar { background: #d9edff; border: 1px solid #1469a0; border-radius: .25rem; box-sizing: border-box; font-size: .75rem; height: 1.6rem; line-height: 1.4rem; min-width: 3px; overflow: hidden; padding: 0 .3rem; position: absolute; text-overflow: ellipsis; white-space: nowrap; }
+      .bar.moved { background: #ffd8b0; border-color: #c2410c; }
+      .bar.edited { background: #d3f5d3; border-color: #15803d; border-style: dashed; }
+      .note { color: #5b6472; font-size: .85rem; }
       code { background: #f2f4f7; padding: .1rem .25rem; }
     </style>
   </head>
   <body>
     <h1>Timeline layout laboratory</h1>
-    <p>Every layout strategy for <code>fixtures/intervals.json</code>, stacked into sub-rows inside each lane.</p>
-    <div id="strategies"></div>
-    <p id="status">Loading fixture and MoonBit layout engine…</p>
+    <p>Every layout strategy side by side for one fixture, with the metrics of <code>just report</code> (definitions: <code>docs/metrics.md</code>). Choose an edit to see the layout after it: bars whose sub-row changed are highlighted.</p>
+    <div class="controls">
+      <label>Fixture <select id="fixture"></select></label>
+      <label>Edit (perturbation) <select id="perturbation"></select></label>
+      <div class="legend"><span class="plain">unchanged</span><span class="moved">moved by the edit</span><span class="edited">edited interval</span></div>
+    </div>
+    <p class="note" id="edit-note"></p>
+    <div class="grid" id="strategies"></div>
+    <p id="status">Loading the MoonBit layout engine…</p>
     <script type="module">
-      const fixture = await fetch("../fixtures/intervals.json").then(response => response.json());
-      // 並べ替えはアダプターの責務: (lane, start, end, order) 昇順。lane は UTF-16 コード単位で比較する。
-      const compareText = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
-      const ordered = fixture.intervals.toSorted((left, right) =>
-        compareText(left.lane, right.lane) || left.start - right.start || left.end - right.end || left.order - right.order,
-      );
-      const byId = new Map(ordered.map(interval => [interval.id, interval]));
-      const lanes = [...new Set(ordered.map(interval => interval.lane))];
-      globalThis.layoutInput = () => JSON.stringify({ ...fixture, intervals: ordered });
-      globalThis.renderLayout = (result) => {
-        const parsed = JSON.parse(result);
-        if (parsed.error) {
-          document.querySelector("#status").textContent = `Invalid fixture: ${parsed.error}`;
+      // cmd/main publishes @harness.demo_json as globalThis.layoutLab(fixture, perturbation).
+      // Fixtures are embedded in the build (harness/), so nothing is fetched here.
+      await import("../_build/js/debug/build/cmd/main/main.js");
+      const fixtureSelect = document.querySelector("#fixture");
+      const perturbationSelect = document.querySelector("#perturbation");
+      const query = (fixture, perturbation) => JSON.parse(globalThis.layoutLab(fixture, perturbation));
+
+      const option = (value, label) => {
+        const element = document.createElement("option");
+        element.value = value;
+        element.textContent = label;
+        return element;
+      };
+
+      const metricRows = (m) => [
+        ["rows", `${m.rows} (${m.deltaRows > 0 ? "+" : ""}${m.deltaRows} vs baseline)`],
+        ["lower bound", m.lowerBound],
+        ["overlaps", m.overlaps],
+        ["inversions", m.inversions],
+        ["preference misses", m.withPreference === 0 ? "-" : `${m.preferenceMisses}/${m.withPreference}`],
+        ["moved mean / max", m.perturbations === 0 ? "-" : `${(m.movedTotal / m.perturbations).toFixed(2)} / ${m.movedMax}`],
+        ["edit Δrows max", m.editExtraRowsMax],
+      ];
+
+      const render = (fixture, perturbation) => {
+        const result = query(fixture, perturbation);
+        fixtureSelect.replaceChildren(...result.fixtures.map(name => option(name, name)));
+        fixtureSelect.value = result.fixture;
+        const status = document.querySelector("#status");
+        const container = document.querySelector("#strategies");
+        container.replaceChildren();
+        if (result.error) {
+          status.textContent = `Invalid fixture: ${result.error}`;
           return;
         }
-        const earliest = Math.min(...ordered.map(interval => interval.start));
-        const latest = Math.max(...ordered.map(interval => interval.end));
-        // 半分に縮めてから差を取り、極端な有限座標でも Infinity にならないようにする。
+        perturbationSelect.replaceChildren(
+          option(-1, "none (unedited)"),
+          ...result.perturbations.map(({ kind, target }, index) => option(index, `${kind} ${target}`)),
+        );
+        perturbationSelect.value = String(result.perturbation);
+        const edit = result.perturbations[result.perturbation];
+        const intervals = new Map(result.intervals.map(interval => [interval.id, interval]));
+        document.querySelector("#edit-note").textContent = !edit
+          ? ""
+          : edit.kind === "Remove"
+            ? `${edit.target} was removed; the layouts below are after the edit.`
+            : `Layouts after ${edit.kind} ${edit.target}.`;
+        const lanes = [...new Set(result.intervals.map(interval => interval.lane))];
+        const earliest = Math.min(...result.intervals.map(interval => interval.start));
+        const latest = Math.max(...result.intervals.map(interval => Math.max(interval.start, interval.end)));
+        // Halve before subtracting so extreme finite coordinates never give Infinity.
         const half = value => value / 2;
         const range = half(latest) - half(earliest) || 1;
         const percent = value => (value / range) * 100;
-        const render = (container, placements) => {
+
+        for (const strategy of result.strategies) {
+          const section = document.createElement("section");
+          section.className = "strategy";
+          section.setAttribute("aria-label", `${strategy.name} layout`);
+          const heading = document.createElement("h2");
+          heading.textContent = strategy.name;
+          const metrics = document.createElement("dl");
+          metrics.className = "metrics";
+          for (const [term, value] of metricRows(strategy.metrics)) {
+            const dt = document.createElement("dt");
+            dt.textContent = term;
+            const dd = document.createElement("dd");
+            dd.textContent = value;
+            metrics.append(dt, dd);
+          }
+          section.append(heading, metrics);
+          const moved = new Set(strategy.moved);
           for (const lane of lanes) {
-            const inLane = placements.filter(({ id }) => byId.get(id).lane === lane);
-            const heading = document.createElement("h3");
-            heading.textContent = `lane ${lane}`;
+            const inLane = strategy.placements.filter(({ id }) => intervals.get(id).lane === lane);
+            const laneHeading = document.createElement("h3");
+            laneHeading.textContent = `lane ${lane}`;
             const timeline = document.createElement("div");
             timeline.className = "timeline";
-            timeline.setAttribute("aria-label", `lane ${lane}`);
             const levelCount = Math.max(...inLane.map(({ level }) => level)) + 1;
             for (let level = 0; level < levelCount; level += 1) {
-              const levelElement = document.createElement("div");
-              levelElement.className = "lane";
+              const row = document.createElement("div");
+              row.className = "level";
               for (const { id } of inLane.filter(placement => placement.level === level)) {
-                const interval = byId.get(id);
-                const event = document.createElement("span");
-                event.className = "event";
-                event.style.left = `${percent(half(interval.start) - half(earliest))}%`;
-                event.style.width = `${percent(half(interval.end) - half(interval.start))}%`;
-                event.textContent = `${id} ${interval.start}–${interval.end}`;
-                levelElement.append(event);
+                const interval = intervals.get(id);
+                const end = Math.max(interval.start, interval.end);
+                const bar = document.createElement("span");
+                bar.className = `bar${moved.has(id) ? " moved" : ""}${edit && edit.target === id ? " edited" : ""}`;
+                bar.style.left = `${percent(half(interval.start) - half(earliest))}%`;
+                bar.style.width = `${percent(half(end) - half(interval.start))}%`;
+                bar.textContent = id;
+                bar.title = `${id} ${interval.start}–${interval.end}${interval.preferredLevel === null ? "" : ` (preferred level ${interval.preferredLevel})`}`;
+                row.append(bar);
               }
-              timeline.append(levelElement);
+              timeline.append(row);
             }
-            container.append(heading, timeline);
+            section.append(laneHeading, timeline);
           }
-        };
-        // One section per strategy returned by layouts_json (MoonBit's strategies()).
-        for (const [name, placements] of Object.entries(parsed)) {
-          const section = document.createElement("section");
-          const heading = document.createElement("h2");
-          heading.textContent = name;
-          const container = document.createElement("div");
-          container.setAttribute("aria-label", `${name} interval layout`);
-          section.append(heading, container);
-          document.querySelector("#strategies").append(section);
-          render(container, placements);
+          container.append(section);
         }
-        document.querySelector("#status").textContent = "Rendered from the JSON fixture by the MoonBit layout engine.";
+        status.textContent = `Rendered ${result.fixture} with ${result.strategies.length} strategies by the MoonBit layout engine.`;
       };
-      await import("../_build/js/debug/build/cmd/main/main.js");
+
+      fixtureSelect.addEventListener("change", () => render(fixtureSelect.value, -1));
+      perturbationSelect.addEventListener("change", () => render(fixtureSelect.value, Number(perturbationSelect.value)));
+      render("intervals.json", -1);
     </script>
   </body>
 </html>
