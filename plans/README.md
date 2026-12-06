@@ -33,11 +33,22 @@
 | 7 | [#8](https://github.com/keroway/timeline-layout-lab/issues/8) | 戦略 `preferred_first` | #3, #7 | DONE |
 | 8 | [#9](https://github.com/keroway/timeline-layout-lab/issues/9) | 戦略 `longest_first` / `incremental` | #3, #6, #7 | DONE |
 | 9 | [#10](https://github.com/keroway/timeline-layout-lab/issues/10) | デモで戦略と指標を比較表示 | #7, #8, #9 | DONE |
-| 10 | [#11](https://github.com/keroway/timeline-layout-lab/issues/11) | 結果のまとめと本体への提案可否 | #7, #8, #9 | TODO |
+| 10 | [#11](https://github.com/keroway/timeline-layout-lab/issues/11) | 結果のまとめと本体への提案可否 | #7, #8, #9 | DONE |
 
 状態は TODO / IN PROGRESS / DONE / BLOCKED（理由を一行）/ REJECTED（理由を一行）。
 
 #2 の後は #3・#4・#6 を並行できる。#7 までで基準線の評価が揃い、#8・#9 が比較対象を増やす。
+
+## 結論（2026-12-07）
+
+**本体 `timeline-dsl` へは提案しない。** 根拠と再検討の条件は [`docs/findings.md`](../docs/findings.md)。
+
+- コーパス（12 件・棒 42 本）では戦略間の差が出る入力がほとんど無く、全利用者の描画を変える根拠にならない。
+- 最も安定する `incremental` は前回の配置を入力に取るため、状態を持たず決定的な本体の描画 API と合わない。
+- `longest_first` は見た目の逆転を 0 にするが、編集安定性の改善は小さく（moved mean 0.137 → 0.104）、
+  編集後に行数の最小性を失う例がある。
+
+コーパスが育つ・WebUI のライブプレビューで揺れが問題になる・DSL にサブ行指定の要望が出る、のいずれかで見直す。
 
 ## 既知のリスク
 
