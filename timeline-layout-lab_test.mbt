@@ -57,7 +57,7 @@ test "browser boundary returns both layouts as JSON" {
     #|{"id":"b","lane":"l","order":1,"start":2,"end":7,"preferredLevel":3}]}
   assert_eq(
     @timeline-layout-lab.layouts_json(input),
-    "{\"baseline_549\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":1}],\"preferred_first\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":3}]}",
+    "{\"baseline_549\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":1}],\"preferred_first\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":3}],\"longest_first\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":1}],\"incremental\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":1}]}",
   )
 }
 

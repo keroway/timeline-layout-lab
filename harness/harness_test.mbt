@@ -45,8 +45,12 @@ test "no strategy overlaps on any fixture" {
     let (name, text) = entry
     let intervals = @lab.parse_fixture(text)
     for strategy in @lab.strategies() {
-      let m = @lab.evaluate(intervals, strategy.1, [])
-      assert_eq(m.overlaps, 0, msg="\{name} \{strategy.0}")
+      let m = @lab.evaluate(
+        intervals,
+        strategy,
+        @lab.perturbations(intervals, 1, 3),
+      )
+      assert_eq(m.overlaps, 0, msg="\{name} \{strategy.name}")
     }
   }
 }

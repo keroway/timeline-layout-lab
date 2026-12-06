@@ -17,6 +17,7 @@
 | zero-length | `end <= start` の区間数 | — |
 | overlaps | 同じレーン・同じ行で `a.start < b.end && b.start < a.end` を満たす組の数 | 0（0 でなければ配置として不正） |
 | moved mean / max | 摂動版ごとに、編集対象以外で行が変わった区間の数の平均と最大 | 小さい |
+| edit Δrows max | 摂動版ごとの「`relayout` の行数 − 同じ摂動版での `baseline_549` の行数」の最大。安定のために払った行数 | 0 |
 | preference misses | `preferredLevel` を持つ区間のうち、その行に置かれなかった数 / 持つ区間の数（無ければ `-`） | 小さい |
 | inversions | 同じレーンで、長い方の区間が短い方より下の行（大きい level）にある組の数 | 小さい |
 
@@ -30,5 +31,8 @@
   一方 overlaps では、長さゼロの区間が別の区間の内側にあれば重なりとして数える（描画すると棒が衝突するため）。
 - **編集安定性**は #6 の摂動版（`perturbations(intervals, 1, 5)`、種類ごとに 5 件で計 20 件）に対して、元の配置と
   摂動後の配置を id で突き合わせて数える。追加・削除された区間自身と、端点を動かした区間自身は数えない。
+  摂動後の配置は `Strategy.relayout(摂動版, 元の配置)` で作る。前回の配置を使わない戦略（`Strategy::stateless`）は
+  一から配置し直し、`incremental` は前回の行を維持しようとする。表の rows / Δrows は編集前の配置の値なので、
+  前回の行に固執して増えた行は edit Δrows max で読む。
 - `strategies()` の全戦略は有効な配置（overlaps = 0）を返す。全 fixture で `harness/harness_test.mbt` が検査する。
   希望の行を検査なしで返すだけだった旧 `preferred` は #8 で削除し、`preferred_first` に置き換えた。

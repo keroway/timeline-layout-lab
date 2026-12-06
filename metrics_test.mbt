@@ -23,7 +23,9 @@ test "metrics count rows, bounds, overlaps, misses and inversions" {
   ]
   let baseline = @timeline-layout-lab.evaluate(
     intervals,
-    @timeline-layout-lab.baseline_549,
+    @timeline-layout-lab.Strategy::stateless(
+      "baseline_549", @timeline-layout-lab.baseline_549,
+    ),
     [],
   )
   assert_eq(baseline.intervals, 4)
@@ -39,7 +41,9 @@ test "metrics count rows, bounds, overlaps, misses and inversions" {
   // strictly inside long, so it goes to row 1 next to short.
   let preferred = @timeline-layout-lab.evaluate(
     intervals,
-    @timeline-layout-lab.preferred_first,
+    @timeline-layout-lab.Strategy::stateless(
+      "preferred_first", @timeline-layout-lab.preferred_first,
+    ),
     [],
   )
   assert_eq(preferred.rows, 3)
@@ -65,7 +69,9 @@ test "edit stability counts other intervals whose sub-row changed" {
   }
   let m = @timeline-layout-lab.evaluate(
     intervals,
-    @timeline-layout-lab.baseline_549,
+    @timeline-layout-lab.Strategy::stateless(
+      "baseline_549", @timeline-layout-lab.baseline_549,
+    ),
     [added, removed],
   )
   assert_eq(m.perturbations, 2)
@@ -76,6 +82,8 @@ test "edit stability counts other intervals whose sub-row changed" {
 
 ///|
 test "strategies list starts with the baseline" {
-  let names = @timeline-layout-lab.strategies().map(entry => entry.0)
-  assert_eq(names, ["baseline_549", "preferred_first"])
+  let names = @timeline-layout-lab.strategies().map(strategy => strategy.name)
+  assert_eq(names, [
+    "baseline_549", "preferred_first", "longest_first", "incremental",
+  ])
 }
