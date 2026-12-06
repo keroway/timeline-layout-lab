@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check-test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     env:
       # MoonBit は setup 用の公式 Action が無いため、公式インストーラに版を渡して固定する。
