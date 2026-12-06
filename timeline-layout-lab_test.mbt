@@ -1,13 +1,13 @@
 ///|
-test "greedy layout reuses a sub-row when intervals only touch" {
-  let placements = @timeline-layout-lab.greedy(
+test "baseline layout reuses a sub-row when intervals only touch" {
+  let placements = @timeline-layout-lab.baseline_549(
     @timeline-layout-lab.sample_intervals(),
   )
   assert_eq(placements.map(placement => placement.level), [0, 1, 0, 1])
 }
 
 ///|
-test "greedy layout stacks each lane independently" {
+test "baseline layout stacks each lane independently" {
   let intervals = @timeline-layout-lab.sample_intervals()
   intervals.push(@timeline-layout-lab.Interval::{
     id: "other",
@@ -17,7 +17,7 @@ test "greedy layout stacks each lane independently" {
     end: 4.25,
     preferred_level: None,
   })
-  let placements = @timeline-layout-lab.greedy(intervals)
+  let placements = @timeline-layout-lab.baseline_549(intervals)
   assert_eq(placements.map(placement => placement.level), [0, 1, 0, 1, 0])
 }
 
@@ -43,7 +43,7 @@ test "fixture v2 is readable on every backend" {
   assert_eq(intervals[4].preferred_level, None)
   assert_eq(intervals[5].preferred_level, None)
   assert_eq(intervals[2].preferred_level, Some(2))
-  let levels = @timeline-layout-lab.greedy(intervals).map(placement => {
+  let levels = @timeline-layout-lab.baseline_549(intervals).map(placement => {
     placement.level
   })
   assert_eq(levels, [0, 1, 0, 1, 0, 1])
@@ -57,7 +57,7 @@ test "browser boundary returns both layouts as JSON" {
     #|{"id":"b","lane":"l","order":1,"start":2,"end":7,"preferredLevel":3}]}
   assert_eq(
     @timeline-layout-lab.layouts_json(input),
-    "{\"greedy\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":1}],\"preferred\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":3}]}",
+    "{\"baseline_549\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":1}],\"preferred\":[{\"id\":\"a\",\"level\":0},{\"id\":\"b\",\"level\":3}]}",
   )
 }
 

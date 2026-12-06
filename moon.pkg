@@ -9,5 +9,20 @@ options(
       "output": "fixture_embed.mbt",
       "command": ":embed -i $input -o $output --name fixture_intervals_json",
     },
+    {
+      "input": "fixtures/baseline-549/overlapping-spans.json",
+      "output": "baseline_549_overlapping_spans_embed_test.mbt",
+      "command": ":embed -i $input -o $output --name overlapping_spans_json",
+    },
+    {
+      "input": "fixtures/baseline-549/vertical-overlap.json",
+      "output": "baseline_549_vertical_overlap_embed_test.mbt",
+      "command": ":embed -i $input -o $output --name vertical_overlap_json",
+    },
+    {
+      "input": "fixtures/baseline-549/touching-spans.json",
+      "output": "baseline_549_touching_spans_embed_test.mbt",
+      "command": ":embed -i $input -o $output --name touching_spans_json",
+    },
   ],
 )

@@ -51,23 +51,25 @@ moon info && moon fmt                                               # 作業の�
    結果は `globalThis.renderLayout` で JSON 文字列として受け取って描画する。
 3. **`cmd/main/main.mbt`** — 上記 2 つのグローバル関数を `extern "js"` で呼ぶだけの実行可能パッケージ。
    ロジックは持たない。
-4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体（`greedy` / `preferred`）、
+4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体（本体 #549 を再現した基準線 `baseline_549` / `preferred`）、
    fixture の読み取り `parse_fixture`、JSON 境界 `layouts_json`。戻り値は
-   `{"greedy": [{id, level}...], "preferred": [...]}`（入力順）か、不正入力なら `{"error": "..."}`。
+   `{"baseline_549": [{id, level}...], "preferred": [...]}`（入力順）か、不正入力なら `{"error": "..."}`。
    `level` はレーン内のサブ行（本体の `assign_bar_stack_levels` が割り当てるもの）。
 
 守るべき契約:
 
-- **並べ替えはアダプター側の責務。** `greedy` は入力が `(lane, start, end, order)` 昇順である前提で、自分では
+- **並べ替えはアダプター側の責務。** `baseline_549` は入力が `(lane, start, end, order)` 昇順である前提で、自分では
   並べ替えない。全バックエンドで同じ入力から同じ出力を得るための決定で、MoonBit 側にソートを足さない。
   `parse_fixture` も並びを変えず、ファイル順のまま返す。
-- **重なり回避はレーンごと。** `greedy` は `lane` ごとに独立してサブ行を割り当てる。
-- **端点が接するだけの区間は同じサブ行を再利用する**（`ends[level] > interval.start` の厳密不等号）。
+- **重なり回避はレーンごと。** `baseline_549` は `lane` ごとに独立してサブ行を割り当てる。
+- **端点が接するだけの区間は同じサブ行を再利用する**（本体と同じ `start >= level_end` 判定）。`end < start` は本体と同じく `end.max(start)` に丸める。
 - **不正な fixture は既定値に落とさずエラーにする。** `parse_fixture` は型違い・欠けたフィールド・
   負や非整数の `order` / `preferredLevel`・`end < start`・重複 `id`・別の `adapter` で `FixtureError` を投げる。
 - **fixture はビルド時に埋め込む。** ルートの `moon.pkg` の `pre-build`（`:embed`）が
   `fixtures/intervals.json` から `fixture_embed.mbt`（gitignore 済み）を生成し、`sample_fixture_json()` で
   返す。ファイルシステムを使わずに native / js の両方でテストから読むため。
+  テスト専用の fixture（`fixtures/baseline-549/` の本体テスト移植）は出力名を `*_embed_test.mbt` にして
+  ブラックボックステストにだけ埋め込む（ライブラリの公開 API に出さない）。
 - **デモは debug ビルドの固定パスを import する**（`_build/js/debug/build/cmd/main/main.js`）。
   `--release` でビルドしたりパッケージ構成を変えたりしたら `demo/index.html` も合わせる。
   fixture を `../fixtures/` で fetch するので、HTTP サーバーはリポジトリルートで起動する。
