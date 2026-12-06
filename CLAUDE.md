@@ -69,9 +69,11 @@ moon info && moon fmt                                               # 作業の�
    結果は `globalThis.renderLayout` で JSON 文字列として受け取って描画する。
 3. **`cmd/main/main.mbt`** — 上記 2 つのグローバル関数を `extern "js"` で呼ぶだけの実行可能パッケージ。
    ロジックは持たない。
-4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体（本体 #549 を再現した基準線 `baseline_549` / `preferred`）、
+4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体（本体 #549 を再現した基準線 `baseline_549`、希望の行を制約付きで尊重する
+   `preferred_first`）、
    fixture の読み取り `parse_fixture`、JSON 境界 `layouts_json`。戻り値は
-   `{"baseline_549": [{id, level}...], "preferred": [...]}`（入力順）か、不正入力なら `{"error": "..."}`。
+   `strategies()` の戦略名ごとの `[{id, level}...]`（入力順。例 `{"baseline_549": [...], "preferred_first": [...]}`）か、
+   不正入力なら `{"error": "..."}`。デモはこのキーを順に描画する。
    `level` はレーン内のサブ行（本体の `assign_bar_stack_levels` が割り当てるもの）。
 
 守るべき契約:

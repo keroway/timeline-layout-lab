@@ -38,3 +38,15 @@ test "report has one row per fixture and strategy" {
     }),
   )
 }
+
+///|
+test "no strategy overlaps on any fixture" {
+  for entry in @harness.fixtures() {
+    let (name, text) = entry
+    let intervals = @lab.parse_fixture(text)
+    for strategy in @lab.strategies() {
+      let m = @lab.evaluate(intervals, strategy.1, [])
+      assert_eq(m.overlaps, 0, msg="\{name} \{strategy.0}")
+    }
+  }
+}
