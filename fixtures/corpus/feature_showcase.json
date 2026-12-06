@@ -1,0 +1,9 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/feature_showcase.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"span:org:current","lane":"org","order":4,"start":2019,"end":2026.9988021902807},
+    {"id":"event_range:project:refactor","lane":"project","order":2,"start":2018,"end":2020.9988021902807}
+  ]
+}

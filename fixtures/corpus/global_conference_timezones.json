@@ -1,0 +1,10 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/global_conference_timezones.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"span:ny:sessions","lane":"new_york","order":3,"start":2024.442334017796,"end":2024.443246634725},
+    {"id":"span:tokyo:sessions","lane":"tokyo","order":1,"start":2024.4424480949122,"end":2024.4433607118413},
+    {"id":"span:ops:utc-window","lane":"utc_schedule","order":4,"start":2024.4413073237508,"end":2024.4440451745381}
+  ]
+}

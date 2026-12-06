@@ -1,0 +1,14 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/grouped_dynasties.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"event_range:events:184","lane":"events","order":8,"start":184,"end":204.99880219028063},
+    {"id":"event_range:events:755","lane":"events","order":9,"start":755,"end":763.9988021902806},
+    {"id":"span:han","lane":"han","order":1,"start":-206,"end":220.99880219028063},
+    {"id":"span:qin","lane":"qin","order":0,"start":-221,"end":-205.00119780971937},
+    {"id":"span:sanguo","lane":"sanguo","order":2,"start":220,"end":280.9988021902806},
+    {"id":"span:sui","lane":"sui","order":3,"start":581,"end":618.9988021902806},
+    {"id":"span:tang","lane":"tang","order":4,"start":618,"end":907.9988021902806}
+  ]
+}

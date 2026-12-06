@@ -1,0 +1,8 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/apollo_11.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"span:mission:1969","lane":"mission","order":0,"start":1969.541067761807,"end":1969.562970568104}
+  ]
+}

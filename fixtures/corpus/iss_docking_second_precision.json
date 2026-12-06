@@ -1,0 +1,9 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/iss_docking_second_precision.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"span:comms:window","lane":"comms","order":4,"start":2024.1762491444217,"end":2024.17644123761},
+    {"id":"event_range:docking:final-approach","lane":"docking","order":1,"start":2024.1762491444217,"end":2024.1764378469848}
+  ]
+}

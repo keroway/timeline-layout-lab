@@ -1,0 +1,18 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/japanese_history.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"span:nara","lane":"jidai","order":0,"start":710,"end":794.9988021902806},
+    {"id":"span:heian","lane":"jidai","order":1,"start":794,"end":1185.9988021902807},
+    {"id":"span:kamakura","lane":"jidai","order":2,"start":1185,"end":1333.9988021902807},
+    {"id":"span:muromachi","lane":"jidai","order":3,"start":1336,"end":1573.9988021902807},
+    {"id":"span:azuchi_momoyama","lane":"jidai","order":4,"start":1573,"end":1603.9988021902807},
+    {"id":"span:edo","lane":"jidai","order":5,"start":1603,"end":1868.9988021902807},
+    {"id":"event_range:seiji:1156","lane":"seiji","order":12,"start":1156,"end":1160.9988021902807},
+    {"id":"event_range:seiji:1180","lane":"seiji","order":13,"start":1180,"end":1185.9988021902807},
+    {"id":"event_range:seiji:1274","lane":"seiji","order":14,"start":1274,"end":1281.9988021902807},
+    {"id":"event_range:seiji:1467","lane":"seiji","order":15,"start":1467,"end":1477.9988021902807},
+    {"id":"event_range:seiji:1560","lane":"seiji","order":16,"start":1560,"end":1600.9988021902807}
+  ]
+}

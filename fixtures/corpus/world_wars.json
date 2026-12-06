@@ -1,0 +1,10 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/world_wars.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"range:wwi","lane":"war","order":0,"start":1914,"end":1918.9988021902807},
+    {"id":"range:wwii","lane":"war","order":7,"start":1939.6666666666667,"end":1945.6694045174538},
+    {"id":"range:pacific_war","lane":"war","order":8,"start":1941.9358316221767,"end":1945.6694045174538}
+  ]
+}
