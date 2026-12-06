@@ -24,7 +24,7 @@
 
 | 段階 | Issue | 内容 | 依存 | 状態 |
 |---|---|---|---|---|
-| 1 | [#2](https://github.com/keroway/timeline-layout-lab/issues/2) | 入力モデルを本体に揃え fixture v2 と JSON 境界へ移行 | なし | TODO |
+| 1 | [#2](https://github.com/keroway/timeline-layout-lab/issues/2) | 入力モデルを本体に揃え fixture v2 と JSON 境界へ移行 | なし | DONE |
 | 2 | [#3](https://github.com/keroway/timeline-layout-lab/issues/3) | 基準線 `baseline_549`（本体 #549 と同等） | #2 | TODO |
 | 3 | [#4](https://github.com/keroway/timeline-layout-lab/issues/4) | tdsl IR → fixture アダプターと実データコーパス | #2 | TODO |
 | 4 | [#5](https://github.com/keroway/timeline-layout-lab/issues/5) | native / js 比較ハーネス（CI） | #3（#4） | TODO |
