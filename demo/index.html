@@ -17,7 +17,7 @@
   <body>
     <h1>Timeline layout laboratory</h1>
     <p>Two allocations for <code>fixtures/intervals.json</code>, stacked into sub-rows inside each lane.</p>
-    <section><h2>Greedy allocation</h2><div aria-label="Greedy interval layout" id="greedy"></div></section>
+    <section><h2>Baseline (timeline-dsl #549)</h2><div aria-label="Baseline interval layout" id="baseline"></div></section>
     <section><h2>Preferred levels</h2><div aria-label="Preferred interval layout" id="preferred"></div></section>
     <p id="status">Loading fixture and MoonBit layout engine…</p>
     <script type="module">
@@ -69,7 +69,7 @@
             container.append(heading, timeline);
           }
         };
-        render("#greedy", parsed.greedy);
+        render("#baseline", parsed.baseline_549);
         render("#preferred", parsed.preferred);
         document.querySelector("#status").textContent = "Rendered from the JSON fixture by the MoonBit layout engine.";
       };

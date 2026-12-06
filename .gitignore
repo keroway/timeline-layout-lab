@@ -28,3 +28,4 @@ target
 
 # moon.pkg の pre-build が fixtures/intervals.json から生成する
 /fixture_embed.mbt
+/baseline_549_*_embed_test.mbt

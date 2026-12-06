@@ -35,13 +35,16 @@ pub suberror FixtureError {
 pub let fixture_adapter : String = "timeline-ir-subset-v2"
 
 ///|
-/// Allocate, inside each lane, the first sub-row that has finished by an
-/// interval's start.
+/// Baseline reproducing `timeline-dsl` #549 (`assign_bar_stack_levels` in
+/// `crates/tdsl-render/src/layout.rs`): inside each lane, put every interval on
+/// the lowest sub-row whose last interval has ended by its start.
 ///
-/// The input must already be sorted by `(lane, start, end, order)`. Keeping
-/// ordering at the adapter boundary makes equal inputs produce equal output on
-/// every backend. Intervals that only touch reuse the same sub-row.
-pub fn greedy(intervals : Array[Interval]) -> Array[Placement] {
+/// The input must already be sorted by `(lane, start, end, order)`, which
+/// within a lane is the body's `(start, end, index)` order. Keeping ordering at
+/// the adapter boundary makes equal inputs produce equal output on every
+/// backend. Intervals that only touch reuse the same sub-row, and `end` is
+/// clamped to `end.max(start)` like the body does.
+pub fn baseline_549(intervals : Array[Interval]) -> Array[Placement] {
   let level_ends : Map[String, Array[Double]] = Map([])
   let placements : Array[Placement] = []
   for interval in intervals {
@@ -53,14 +56,19 @@ pub fn greedy(intervals : Array[Interval]) -> Array[Placement] {
         ends
       }
     }
+    let end = if interval.end < interval.start {
+      interval.start
+    } else {
+      interval.end
+    }
     let mut level = 0
-    while level < ends.length() && ends[level] > interval.start {
+    while level < ends.length() && !(interval.start >= ends[level]) {
       level += 1
     }
     if level == ends.length() {
-      ends.push(interval.end)
+      ends.push(end)
     } else {
-      ends[level] = interval.end
+      ends[level] = end
     }
     placements.push(Placement::{ id: interval.id, level, })
   }
@@ -219,7 +227,7 @@ fn non_negative_int_field(
 /// Browser boundary: read a fixture already sorted by the JavaScript adapter
 /// and return both layouts as JSON.
 ///
-/// The result is `{"greedy": [...], "preferred": [...]}` with `{id, level}`
+/// The result is `{"baseline_549": [...], "preferred": [...]}` with `{id, level}`
 /// entries in input order, or `{"error": "..."}` when the fixture is invalid.
 pub fn layouts_json(text : String) -> String {
   let result : Json = try parse_fixture(text) catch {
@@ -227,7 +235,7 @@ pub fn layouts_json(text : String) -> String {
   } noraise {
     intervals =>
       {
-        "greedy": @json.to_json(greedy(intervals)),
+        "baseline_549": @json.to_json(baseline_549(intervals)),
         "preferred": @json.to_json(preferred(intervals)),
       }
   }

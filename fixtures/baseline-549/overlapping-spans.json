@@ -1,0 +1,8 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "intervals": [
+    { "id": "s1", "lane": "x", "order": 0, "start": 10, "end": 50 },
+    { "id": "s2", "lane": "x", "order": 1, "start": 20, "end": 60 }
+  ]
+}
