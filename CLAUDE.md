@@ -70,6 +70,11 @@ moon info && moon fmt                                               # 作業の�
   返す。ファイルシステムを使わずに native / js の両方でテストから読むため。
   テスト専用の fixture（`fixtures/baseline-549/` の本体テスト移植）は出力名を `*_embed_test.mbt` にして
   ブラックボックステストにだけ埋め込む（ライブラリの公開 API に出さない）。
+- **摂動版はコミットせず実行時に生成する**（`perturb.mbt`、#6）。乱数は `UInt` の xorshift32 だけを使い
+  （乗算のオーバーフロー挙動に依存しない）、座標は fixture の時間幅の 1/16 刻みで動かして浮動小数の誤差を
+  出さない。`lane` の比較は `String::lexical_compare`（UTF-16 コード単位、JS の `<` と一致）で、
+  `String` の `compare`（長さ優先）を並べ替えに使わない。同じ期待値を native / js の両方で通す
+  スナップショットテストがバックエンド間の一致を保証する。
 - **デモは debug ビルドの固定パスを import する**（`_build/js/debug/build/cmd/main/main.js`）。
   `--release` でビルドしたりパッケージ構成を変えたりしたら `demo/index.html` も合わせる。
   fixture を `../fixtures/` で fetch するので、HTTP サーバーはリポジトリルートで起動する。
