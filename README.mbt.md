@@ -18,4 +18,4 @@ just compare   # 全 fixture × 全戦略の配置が native と js で一致す
 
 ![全戦略の比較表示](docs/images/demo-compare.png)
 
-最初の実験では Timeline DSL のパーサー、SVG レンダラー、既存製品のソースは扱いません。次の段階の計画（本体のサブ行配置を基準線に、別の配置戦略を比べる）は [`plans/README.md`](plans/README.md) にあります。
+最初の実験では Timeline DSL のパーサー、SVG レンダラー、既存製品のソースは扱いません。本体のサブ行配置を基準線に別の配置戦略を比べた計画は [`plans/README.md`](plans/README.md)、結果と結論（本体へは提案しない）は [`docs/findings.md`](docs/findings.md) にあります。
