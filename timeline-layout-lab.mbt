@@ -76,16 +76,6 @@ pub fn baseline_549(intervals : Array[Interval]) -> Array[Placement] {
 }
 
 ///|
-/// Keep sub-rows supplied by an authoring or grouping tool. Intervals without
-/// a preference go to sub-row 0.
-pub fn preferred(intervals : Array[Interval]) -> Array[Placement] {
-  intervals.map(interval => Placement::{
-    id: interval.id,
-    level: interval.preferred_level.unwrap_or(0),
-  })
-}
-
-///|
 pub fn sample_intervals() -> Array[Interval] {
   [
     Interval::{
@@ -225,19 +215,23 @@ fn non_negative_int_field(
 
 ///|
 /// Browser boundary: read a fixture already sorted by the JavaScript adapter
-/// and return both layouts as JSON.
+/// and return the layout of every strategy in `strategies()` as JSON.
 ///
-/// The result is `{"baseline_549": [...], "preferred": [...]}` with `{id, level}`
-/// entries in input order, or `{"error": "..."}` when the fixture is invalid.
+/// The result maps each strategy name to `{id, level}` entries in input order
+/// (e.g. `{"baseline_549": [...], "preferred_first": [...]}`), or is
+/// `{"error": "..."}` when the fixture is invalid.
 pub fn layouts_json(text : String) -> String {
   let result : Json = try parse_fixture(text) catch {
     FixtureError(message) => { "error": @json.to_json(message) }
   } noraise {
-    intervals =>
-      {
-        "baseline_549": @json.to_json(baseline_549(intervals)),
-        "preferred": @json.to_json(preferred(intervals)),
+    intervals => {
+      let layouts : Map[String, Json] = Map([])
+      for entry in strategies() {
+        let (name, strategy) = entry
+        layouts.set(name, @json.to_json(strategy(intervals)))
       }
+      Json::object(layouts)
+    }
   }
   result.stringify()
 }

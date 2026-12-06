@@ -25,7 +25,7 @@ pub fn perturb(Array[Interval], PerturbationKind, UInt32) -> Perturbation?
 
 pub fn perturbations(Array[Interval], UInt32, Int32) -> Array[Perturbation]
 
-pub fn preferred(Array[Interval]) -> Array[Placement]
+pub fn preferred_first(Array[Interval]) -> Array[Placement]
 
 pub fn rows_by_lane(Array[Interval], Array[Placement]) -> Array[(String, Int32)]
 

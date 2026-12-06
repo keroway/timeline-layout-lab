@@ -35,17 +35,17 @@ test "metrics count rows, bounds, overlaps, misses and inversions" {
   assert_eq(baseline.with_preference, 2)
   assert_eq(baseline.preference_misses, 2)
   assert_eq(baseline.inversions, 2)
+  // preferred_first: short -> 1 and long -> 0 as wished; point [5,5) lies
+  // strictly inside long, so it goes to row 1 next to short.
   let preferred = @timeline-layout-lab.evaluate(
     intervals,
-    @timeline-layout-lab.preferred,
+    @timeline-layout-lab.preferred_first,
     [],
   )
+  assert_eq(preferred.rows, 3)
   assert_eq(preferred.preference_misses, 0)
-  // point [5,5) lies strictly inside long [1,10) on row 0: the bars collide
-  // when drawn, so it counts even though [5,5) covers no point.
-  assert_eq(preferred.overlaps, 1)
-  // short (length 2, row 1) sits below point (length 0, row 0).
-  assert_eq(preferred.inversions, 1)
+  assert_eq(preferred.overlaps, 0)
+  assert_eq(preferred.inversions, 0)
 }
 
 ///|
@@ -77,5 +77,5 @@ test "edit stability counts other intervals whose sub-row changed" {
 ///|
 test "strategies list starts with the baseline" {
   let names = @timeline-layout-lab.strategies().map(entry => entry.0)
-  assert_eq(names, ["baseline_549", "preferred"])
+  assert_eq(names, ["baseline_549", "preferred_first"])
 }

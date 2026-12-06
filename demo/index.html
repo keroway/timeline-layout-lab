@@ -16,9 +16,8 @@
   </head>
   <body>
     <h1>Timeline layout laboratory</h1>
-    <p>Two allocations for <code>fixtures/intervals.json</code>, stacked into sub-rows inside each lane.</p>
-    <section><h2>Baseline (timeline-dsl #549)</h2><div aria-label="Baseline interval layout" id="baseline"></div></section>
-    <section><h2>Preferred levels</h2><div aria-label="Preferred interval layout" id="preferred"></div></section>
+    <p>Every layout strategy for <code>fixtures/intervals.json</code>, stacked into sub-rows inside each lane.</p>
+    <div id="strategies"></div>
     <p id="status">Loading fixture and MoonBit layout engine…</p>
     <script type="module">
       const fixture = await fetch("../fixtures/intervals.json").then(response => response.json());
@@ -42,8 +41,7 @@
         const half = value => value / 2;
         const range = half(latest) - half(earliest) || 1;
         const percent = value => (value / range) * 100;
-        const render = (target, placements) => {
-          const container = document.querySelector(target);
+        const render = (container, placements) => {
           for (const lane of lanes) {
             const inLane = placements.filter(({ id }) => byId.get(id).lane === lane);
             const heading = document.createElement("h3");
@@ -69,8 +67,17 @@
             container.append(heading, timeline);
           }
         };
-        render("#baseline", parsed.baseline_549);
-        render("#preferred", parsed.preferred);
+        // One section per strategy returned by layouts_json (MoonBit's strategies()).
+        for (const [name, placements] of Object.entries(parsed)) {
+          const section = document.createElement("section");
+          const heading = document.createElement("h2");
+          heading.textContent = name;
+          const container = document.createElement("div");
+          container.setAttribute("aria-label", `${name} interval layout`);
+          section.append(heading, container);
+          document.querySelector("#strategies").append(section);
+          render(container, placements);
+        }
         document.querySelector("#status").textContent = "Rendered from the JSON fixture by the MoonBit layout engine.";
       };
       await import("../_build/js/debug/build/cmd/main/main.js");

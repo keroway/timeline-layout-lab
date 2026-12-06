@@ -7,7 +7,7 @@ pub type Strategy = (Array[Interval]) -> Array[Placement]
 /// `just report` iterate this list, so a new strategy only needs to be added
 /// here. `baseline_549` comes first: it is the reference for `rows` deltas.
 pub fn strategies() -> Array[(String, Strategy)] {
-  [("baseline_549", baseline_549), ("preferred", preferred)]
+  [("baseline_549", baseline_549), ("preferred_first", preferred_first)]
 }
 
 ///|
