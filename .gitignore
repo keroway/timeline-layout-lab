@@ -25,3 +25,6 @@ target
 .codex/
 /.agents
 .pi/
+
+# moon.pkg の pre-build が fixtures/intervals.json から生成する
+/fixture_embed.mbt

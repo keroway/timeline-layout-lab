@@ -1,30 +1,47 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "username/timeline-layout-lab"
 
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
 // Values
+pub let fixture_adapter : String
+
 pub fn greedy(Array[Interval]) -> Array[Placement]
 
-pub fn greedy_csv(String) -> String
+pub fn layouts_json(String) -> String
 
-pub fn layouts_csv(String) -> String
+pub fn parse_fixture(StringView) -> Array[Interval] raise FixtureError
 
 pub fn preferred(Array[Interval]) -> Array[Placement]
+
+pub fn sample_fixture_json() -> String
 
 pub fn sample_intervals() -> Array[Interval]
 
 // Errors
-
-// Types and methods
-pub struct Interval {
-  id : String
-  start : Int32
-  end : Int32
-  preferred_lane : Int32
+#derive(Eq, @debug.Debug)
+pub suberror FixtureError {
+  FixtureError(String)
 }
 
-pub struct Placement {
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Interval {
   id : String
-  lane : Int32
+  lane : String
+  order : Int32
+  start : Double
+  end : Double
+  preferred_level : Int32?
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Placement {
+  id : String
+  level : Int32
 }
 
 // Type aliases

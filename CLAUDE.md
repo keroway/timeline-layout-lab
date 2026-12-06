@@ -43,27 +43,36 @@ moon info && moon fmt                                               # 作業の�
 データは次の順に流れる。境界が 3 つあり、それぞれ契約が違う。
 
 1. **`fixtures/intervals.json`** — `TimelineIr` 全体ではなく、表示検討に必要な区間だけを正規化した
-   アダプター境界（`adapter: "timeline-ir-subset-v1"`）。
-2. **`demo/index.html`（JS 側アダプター）** — fixture を読み、`(start, end, id)` の昇順に並べ、
-   `id,start,end,preferredLane` を `;` で連結した行文字列に変換して `globalThis.layoutInput` で渡す。
-   結果は `globalThis.renderLayout` で受け取って描画する。
+   アダプター境界（`adapter: "timeline-ir-subset-v2"`）。各区間は `id`・`lane`（DSL の意味的なレーン）・
+   `order`（IR 上の出現順）・`start` / `end`（小数年）・任意の `preferredLevel`（レーン内の希望サブ行、
+   省略か `null` で希望なし）を持つ。
+2. **`demo/index.html`（JS 側アダプター）** — fixture を読み、`(lane, start, end, order)` の昇順に並べ
+   （`lane` は UTF-16 コード単位で比較）、並べ替えた fixture を JSON 文字列のまま `globalThis.layoutInput` で渡す。
+   結果は `globalThis.renderLayout` で JSON 文字列として受け取って描画する。
 3. **`cmd/main/main.mbt`** — 上記 2 つのグローバル関数を `extern "js"` で呼ぶだけの実行可能パッケージ。
    ロジックは持たない。
-4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体と、文字列境界 `layouts_csv`。
-   戻り値は `<greedy の行>|<preferred の行>`、各行は `id,lane` を `;` で連結したもの。
+4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体（`greedy` / `preferred`）、
+   fixture の読み取り `parse_fixture`、JSON 境界 `layouts_json`。戻り値は
+   `{"greedy": [{id, level}...], "preferred": [...]}`（入力順）か、不正入力なら `{"error": "..."}`。
+   `level` はレーン内のサブ行（本体の `assign_bar_stack_levels` が割り当てるもの）。
 
 守るべき契約:
 
-- **並べ替えはアダプター側の責務。** `greedy` は入力が `(start, end, id)` 昇順である前提で、自分では
+- **並べ替えはアダプター側の責務。** `greedy` は入力が `(lane, start, end, order)` 昇順である前提で、自分では
   並べ替えない。全バックエンドで同じ入力から同じ出力を得るための決定で、MoonBit 側にソートを足さない。
-- **端点が接するだけの区間は同じレーンを再利用する**（`lane_ends[lane] > interval.start` の厳密不等号）。
-- **文字列境界に区切り文字のエスケープは無い。** `id` に `,` `;` `|` を含められない。
-  数値のパース失敗は黙って `0` になる。
+  `parse_fixture` も並びを変えず、ファイル順のまま返す。
+- **重なり回避はレーンごと。** `greedy` は `lane` ごとに独立してサブ行を割り当てる。
+- **端点が接するだけの区間は同じサブ行を再利用する**（`ends[level] > interval.start` の厳密不等号）。
+- **不正な fixture は既定値に落とさずエラーにする。** `parse_fixture` は型違い・欠けたフィールド・
+  負や非整数の `order` / `preferredLevel`・`end < start`・重複 `id`・別の `adapter` で `FixtureError` を投げる。
+- **fixture はビルド時に埋め込む。** ルートの `moon.pkg` の `pre-build`（`:embed`）が
+  `fixtures/intervals.json` から `fixture_embed.mbt`（gitignore 済み）を生成し、`sample_fixture_json()` で
+  返す。ファイルシステムを使わずに native / js の両方でテストから読むため。
 - **デモは debug ビルドの固定パスを import する**（`_build/js/debug/build/cmd/main/main.js`）。
   `--release` でビルドしたりパッケージ構成を変えたりしたら `demo/index.html` も合わせる。
   fixture を `../fixtures/` で fetch するので、HTTP サーバーはリポジトリルートで起動する。
-- `sample_intervals()` と `fixtures/intervals.json` は区間は同じだが `preferredLane` が違う
-  （fixture は gamma=2, delta=0）。テストは前者、デモは後者を使う。
+- `sample_intervals()` と `fixtures/intervals.json` は `main` レーンの区間は同じだが `preferredLevel` が違い
+  （fixture は gamma=2, delta=0）、fixture には小数年の `side` レーンもある。
 
 ## MoonBit の規約
 
