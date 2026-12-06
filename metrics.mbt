@@ -1,13 +1,40 @@
 ///|
-/// A layout strategy: placements in input order, one per interval.
-pub type Strategy = (Array[Interval]) -> Array[Placement]
+/// A layout strategy under comparison.
+///
+/// `layout` places a fixture from scratch. `relayout` places an edited
+/// fixture given the placements before the edit; strategies without memory
+/// ignore them. Both return placements in input order, one per interval.
+pub(all) struct Strategy {
+  name : String
+  layout : (Array[Interval]) -> Array[Placement]
+  relayout : (Array[Interval], Array[Placement]) -> Array[Placement]
+}
 
 ///|
-/// Every strategy under comparison, by name. The harness, `just compare` and
-/// `just report` iterate this list, so a new strategy only needs to be added
-/// here. `baseline_549` comes first: it is the reference for `rows` deltas.
-pub fn strategies() -> Array[(String, Strategy)] {
-  [("baseline_549", baseline_549), ("preferred_first", preferred_first)]
+/// A strategy that lays every fixture out from scratch.
+pub fn Strategy::stateless(
+  name : String,
+  layout : (Array[Interval]) -> Array[Placement],
+) -> Strategy {
+  { name, layout, relayout: (intervals, _) => layout(intervals), }
+}
+
+///|
+/// Every strategy under comparison. The harness, the browser boundary,
+/// `just compare` and `just report` iterate this list, so a new strategy only
+/// needs to be added here. `baseline_549` comes first: it is the reference for
+/// `rows` deltas.
+pub fn strategies() -> Array[Strategy] {
+  [
+    Strategy::stateless("baseline_549", baseline_549),
+    Strategy::stateless("preferred_first", preferred_first),
+    Strategy::stateless("longest_first", longest_first),
+    {
+      name: "incremental",
+      layout: intervals => incremental(intervals, []),
+      relayout: incremental,
+    },
+  ]
 }
 
 ///|
@@ -36,6 +63,10 @@ pub(all) struct Metrics {
   moved_total : Int32
   /// The largest such count for a single perturbation.
   moved_max : Int32
+  /// Over all perturbations, the largest `rows` of `relayout` minus the `rows`
+  /// of `baseline_549` on the same perturbed fixture: the rows a strategy
+  /// spends to stay stable (0 when no perturbation was evaluated).
+  edit_extra_rows_max : Int32
   /// Intervals with a `preferred_level`.
   with_preference : Int32
   /// Intervals with a `preferred_level` that were placed elsewhere.
@@ -71,6 +102,18 @@ pub fn rows_by_lane(
     }
     (lane, rows)
   })
+}
+
+///|
+fn total_rows(
+  intervals : Array[Interval],
+  placements : Array[Placement],
+) -> Int32 {
+  let mut rows = 0
+  for entry in rows_by_lane(intervals, placements) {
+    rows += entry.1
+  }
+  rows
 }
 
 ///|
@@ -132,17 +175,15 @@ fn moved(
 
 ///|
 /// Evaluate `strategy` on `intervals`, and its edit stability over
-/// `perturbations` of the same intervals.
+/// `perturbations` of the same intervals: each perturbed fixture is passed to
+/// `relayout` together with the placements of the unedited one.
 pub fn evaluate(
   intervals : Array[Interval],
   strategy : Strategy,
   perturbations : Array[Perturbation],
 ) -> Metrics {
-  let placements = strategy(intervals)
-  let mut rows = 0
-  for entry in rows_by_lane(intervals, placements) {
-    rows += entry.1
-  }
+  let placements = (strategy.layout)(intervals)
+  let rows = total_rows(intervals, placements)
   let mut lower_bound = 0
   for entry in max_overlap_by_lane(intervals) {
     lower_bound += entry.1
@@ -179,15 +220,15 @@ pub fn evaluate(
   }
   let mut moved_total = 0
   let mut moved_max = 0
+  let mut edit_extra_rows_max = 0
   for perturbation in perturbations {
-    let count = moved(
-      intervals,
-      placements,
-      strategy(perturbation.intervals),
-      perturbation.target,
-    )
+    let after = (strategy.relayout)(perturbation.intervals, placements)
+    let count = moved(intervals, placements, after, perturbation.target)
     moved_total += count
     moved_max = moved_max.max(count)
+    let extra = total_rows(perturbation.intervals, after) -
+      total_rows(perturbation.intervals, baseline_549(perturbation.intervals))
+    edit_extra_rows_max = edit_extra_rows_max.max(extra)
   }
   {
     intervals: intervals.length(),
@@ -198,6 +239,7 @@ pub fn evaluate(
     perturbations: perturbations.length(),
     moved_total,
     moved_max,
+    edit_extra_rows_max,
     with_preference,
     preference_misses,
     inversions,

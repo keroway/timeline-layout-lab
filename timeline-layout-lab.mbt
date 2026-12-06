@@ -228,9 +228,8 @@ pub fn layouts_json(text : String) -> String {
   } noraise {
     intervals => {
       let layouts : Map[String, Json] = Map([])
-      for entry in strategies() {
-        let (name, strategy) = entry
-        layouts.set(name, @json.to_json(strategy(intervals)))
+      for strategy in strategies() {
+        layouts.set(strategy.name, @json.to_json((strategy.layout)(intervals)))
       }
       Json::object(layouts)
     }

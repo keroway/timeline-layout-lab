@@ -17,9 +17,8 @@ fn strategy_lines(
   out : StringBuilder,
   intervals : Array[@lab.Interval],
 ) -> Unit {
-  for entry in @lab.strategies() {
-    let (name, strategy) = entry
-    placement_lines(out, name, intervals, strategy(intervals))
+  for strategy in @lab.strategies() {
+    placement_lines(out, strategy.name, intervals, (strategy.layout)(intervals))
   }
 }
 
@@ -77,14 +76,14 @@ fn two_decimals(value : Double) -> String {
 pub fn markdown_report() -> String {
   let out = StringBuilder()
   out.write_string(
-    "| fixture | strategy | intervals | rows | Δrows vs baseline | lower bound | zero-length | overlaps | moved mean | moved max | preference misses | inversions |\n",
+    "| fixture | strategy | intervals | rows | Δrows vs baseline | lower bound | zero-length | overlaps | moved mean | moved max | edit Δrows max | preference misses | inversions |\n",
   )
-  out.write_string("|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|\n")
+  out.write_string("|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|\n")
   for entry in fixtures() {
     let (name, text) = entry
     let intervals = @lab.parse_fixture(text) catch {
       @lab.FixtureError(message) => {
-        out.write_string("| \{name} | error: \{message} |||||||||||\n")
+        out.write_string("| \{name} | error: \{message} ||||||||||||\n")
         continue
       }
     }
@@ -92,8 +91,8 @@ pub fn markdown_report() -> String {
       intervals, 1, report_perturbations_per_kind,
     )
     let mut baseline_rows = 0
-    for strategy_entry in @lab.strategies() {
-      let (strategy_name, strategy) = strategy_entry
+    for strategy in @lab.strategies() {
+      let strategy_name = strategy.name
       let m = @lab.evaluate(intervals, strategy, perturbations)
       if strategy_name == "baseline_549" {
         baseline_rows = m.rows
@@ -110,7 +109,7 @@ pub fn markdown_report() -> String {
         "\{m.preference_misses}/\{m.with_preference}"
       }
       out.write_string(
-        "| \{name} | \{strategy_name} | \{m.intervals} | \{m.rows} | \{if delta > 0 { "+" } else { "" }}\{delta} | \{m.lower_bound} | \{m.zero_length} | \{m.overlaps} | \{mean} | \{m.moved_max} | \{misses} | \{m.inversions} |\n",
+        "| \{name} | \{strategy_name} | \{m.intervals} | \{m.rows} | \{if delta > 0 { "+" } else { "" }}\{delta} | \{m.lower_bound} | \{m.zero_length} | \{m.overlaps} | \{mean} | \{m.moved_max} | \{m.edit_extra_rows_max} | \{misses} | \{m.inversions} |\n",
       )
     }
   }

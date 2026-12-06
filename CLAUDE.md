@@ -70,7 +70,8 @@ moon info && moon fmt                                               # 作業の�
 3. **`cmd/main/main.mbt`** — 上記 2 つのグローバル関数を `extern "js"` で呼ぶだけの実行可能パッケージ。
    ロジックは持たない。
 4. **`timeline-layout-lab.mbt`（ルートパッケージ）** — 配置アルゴリズム本体（本体 #549 を再現した基準線 `baseline_549`、希望の行を制約付きで尊重する
-   `preferred_first`）、
+   `preferred_first`、編集安定性を狙う `longest_first` / `incremental`。後の 3 つは `rows.mbt` の
+   疎な行管理を共有する）、
    fixture の読み取り `parse_fixture`、JSON 境界 `layouts_json`。戻り値は
    `strategies()` の戦略名ごとの `[{id, level}...]`（入力順。例 `{"baseline_549": [...], "preferred_first": [...]}`）か、
    不正入力なら `{"error": "..."}`。デモはこのキーを順に描画する。
@@ -100,8 +101,9 @@ moon info && moon fmt                                               # 作業の�
   fixture を `../fixtures/` で fetch するので、HTTP サーバーはリポジトリルートで起動する。
 - **全戦略は native / js で同じ出力を返す。** `harness/` が全 fixture をビルド時に埋め込み、`cmd/compare`
   （バックエンド非依存の実行可能パッケージ）が `strategy lane id level` を 1 行ずつ出す。
-- **戦略は `strategies()`（`metrics.mbt`）に登録する。** `just compare` と `just report` はこの一覧を回すので、
-  新しい戦略はここに足すだけで両方の対象になる。先頭は基準線 `baseline_549` のままにする（Δrows の基準）。
+- **戦略は `strategies()`（`metrics.mbt`）に `Strategy` として登録する。** 前回の配置を使わない戦略は
+  `Strategy::stateless(name, fn)`、前回の配置を使う戦略（`incremental`）は `relayout` も与える。
+  `just compare`・`just report`・デモ（`layouts_json`）はこの一覧を回すので、新しい戦略はここに足すだけで対象になる。先頭は基準線 `baseline_549` のままにする（Δrows の基準）。
 - `sample_intervals()` と `fixtures/intervals.json` は `main` レーンの区間は同じだが `preferredLevel` が違い
   （fixture は gamma=2, delta=0）、fixture には小数年の `side` レーンもある。
 

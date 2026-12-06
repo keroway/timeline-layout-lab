@@ -11,11 +11,15 @@ pub fn baseline_549(Array[Interval]) -> Array[Placement]
 
 pub fn compare_intervals(Interval, Interval) -> Int32
 
-pub fn evaluate(Array[Interval], (Array[Interval]) -> Array[Placement], Array[Perturbation]) -> Metrics
+pub fn evaluate(Array[Interval], Strategy, Array[Perturbation]) -> Metrics
 
 pub let fixture_adapter : String
 
+pub fn incremental(Array[Interval], Array[Placement]) -> Array[Placement]
+
 pub fn layouts_json(String) -> String
+
+pub fn longest_first(Array[Interval]) -> Array[Placement]
 
 pub fn max_overlap_by_lane(Array[Interval]) -> Array[(String, Int32)]
 
@@ -33,7 +37,7 @@ pub fn sample_fixture_json() -> String
 
 pub fn sample_intervals() -> Array[Interval]
 
-pub fn strategies() -> Array[(String, (Array[Interval]) -> Array[Placement])]
+pub fn strategies() -> Array[Strategy]
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -62,6 +66,7 @@ pub(all) struct Metrics {
   perturbations : Int32
   moved_total : Int32
   moved_max : Int32
+  edit_extra_rows_max : Int32
   with_preference : Int32
   preference_misses : Int32
   inversions : Int32
@@ -89,7 +94,13 @@ pub(all) struct Placement {
   level : Int32
 }
 
+pub(all) struct Strategy {
+  name : String
+  layout : (Array[Interval]) -> Array[Placement]
+  relayout : (Array[Interval], Array[Placement]) -> Array[Placement]
+}
+pub fn Strategy::stateless(String, (Array[Interval]) -> Array[Placement]) -> Self
+
 // Type aliases
-pub type Strategy = (Array[Interval]) -> Array[Placement]
 
 // Traits
