@@ -9,6 +9,7 @@ moon test --target native --package username/timeline-layout-lab
 moon test --target js
 moon build --target js
 python3 -m http.server 8080 --bind 127.0.0.1
+just compare   # 全 fixture × 全戦略の配置が native と js で一致するか
 ```
 
 `fixtures/corpus/` は `just fixtures` が本体 `timeline-dsl/examples` の IR から生成した実データの fixture で、`adapter/` パッケージが IR を fixture v2 に変換します（本体の小数年換算を移植した読み取り専用アダプター）。

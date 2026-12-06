@@ -26,6 +26,13 @@ demo-build:
 # timeline-dsl/examples を tdsl build --offline で fixture v2 に変換し fixtures/corpus/ に書く
 fixtures timeline_dsl="../timeline-dsl": demo-build
     scripts/build-corpus.sh {{quote(timeline_dsl)}}
+    scripts/sync-harness.sh
+
+# 全 fixture × 全戦略（＋摂動版）の配置を native と js で出力し、一致を確認する
+compare:
+    scripts/sync-harness.sh
+    git diff --exit-code -- harness/
+    scripts/compare.sh
 
 # リポジトリルートで HTTP サーバーを起動し /demo/ を開く
 serve: demo-build
@@ -41,5 +48,8 @@ check:
     moon test --target js
     moon test --target native --package username/timeline-layout-lab
     moon test --target native --package username/timeline-layout-lab/adapter
-    shellcheck .claude/hooks/post-stop-check.sh scripts/build-corpus.sh
+    scripts/sync-harness.sh
+    git diff --exit-code -- harness/
+    scripts/compare.sh
+    shellcheck .claude/hooks/post-stop-check.sh scripts/*.sh
     typos
