@@ -25,6 +25,8 @@ moon info && moon fmt                                               # 作業の�
 
 - native テストに `--package` が要るのは、`cmd/main` と `cmd/ir2fixture` が `extern "js"` を持つ JS 専用パッケージだから。
   ライブラリパッケージ（ルートと `adapter/`）を足したら `justfile` と `ci.yml` の native テストにも足す。
+- `just report` は全 fixture × 全戦略の評価指標（行数・編集安定性・意図の尊重・見た目）を Markdown の表で出す。
+  列の定義は [`docs/metrics.md`](docs/metrics.md)。
 - `just compare` は全 fixture × 全戦略（＋摂動版）の配置を native と js で出力し、バイト一致を確認する
   （`just check` と CI にも入っている）。出力は `_build/compare/` に残る。
 - `harness/moon.pkg` と `harness/fixture_list.mbt` は `scripts/sync-harness.sh` が `fixtures/**/*.json` から
@@ -95,8 +97,9 @@ moon info && moon fmt                                               # 作業の�
   `--release` でビルドしたりパッケージ構成を変えたりしたら `demo/index.html` も合わせる。
   fixture を `../fixtures/` で fetch するので、HTTP サーバーはリポジトリルートで起動する。
 - **全戦略は native / js で同じ出力を返す。** `harness/` が全 fixture をビルド時に埋め込み、`cmd/compare`
-  （バックエンド非依存の実行可能パッケージ）が `strategy lane id level` を 1 行ずつ出す。戦略を足したら
-  `harness/harness.mbt` の `strategy_lines` にも足す。
+  （バックエンド非依存の実行可能パッケージ）が `strategy lane id level` を 1 行ずつ出す。
+- **戦略は `strategies()`（`metrics.mbt`）に登録する。** `just compare` と `just report` はこの一覧を回すので、
+  新しい戦略はここに足すだけで両方の対象になる。先頭は基準線 `baseline_549` のままにする（Δrows の基準）。
 - `sample_intervals()` と `fixtures/intervals.json` は `main` レーンの区間は同じだが `preferredLevel` が違い
   （fixture は gamma=2, delta=0）、fixture には小数年の `side` レーンもある。
 

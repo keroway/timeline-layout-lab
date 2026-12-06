@@ -29,7 +29,7 @@
 | 3 | [#4](https://github.com/keroway/timeline-layout-lab/issues/4) | tdsl IR → fixture アダプターと実データコーパス | #2 | DONE |
 | 4 | [#5](https://github.com/keroway/timeline-layout-lab/issues/5) | native / js 比較ハーネス（CI） | #3（#4） | DONE |
 | 5 | [#6](https://github.com/keroway/timeline-layout-lab/issues/6) | 決定的な摂動版の生成 | #2 | DONE |
-| 6 | [#7](https://github.com/keroway/timeline-layout-lab/issues/7) | 評価指標と比較表 `just report` | #3, #6 | TODO |
+| 6 | [#7](https://github.com/keroway/timeline-layout-lab/issues/7) | 評価指標と比較表 `just report` | #3, #6 | DONE |
 | 7 | [#8](https://github.com/keroway/timeline-layout-lab/issues/8) | 戦略 `preferred_first` | #3, #7 | TODO |
 | 8 | [#9](https://github.com/keroway/timeline-layout-lab/issues/9) | 戦略 `longest_first` / `incremental` | #3, #6, #7 | TODO |
 | 9 | [#10](https://github.com/keroway/timeline-layout-lab/issues/10) | デモで戦略と指標を比較表示 | #7, #8, #9 | TODO |

@@ -11,9 +11,13 @@ pub fn baseline_549(Array[Interval]) -> Array[Placement]
 
 pub fn compare_intervals(Interval, Interval) -> Int32
 
+pub fn evaluate(Array[Interval], (Array[Interval]) -> Array[Placement], Array[Perturbation]) -> Metrics
+
 pub let fixture_adapter : String
 
 pub fn layouts_json(String) -> String
+
+pub fn max_overlap_by_lane(Array[Interval]) -> Array[(String, Int32)]
 
 pub fn parse_fixture(StringView) -> Array[Interval] raise FixtureError
 
@@ -23,9 +27,13 @@ pub fn perturbations(Array[Interval], UInt32, Int32) -> Array[Perturbation]
 
 pub fn preferred(Array[Interval]) -> Array[Placement]
 
+pub fn rows_by_lane(Array[Interval], Array[Placement]) -> Array[(String, Int32)]
+
 pub fn sample_fixture_json() -> String
 
 pub fn sample_intervals() -> Array[Interval]
+
+pub fn strategies() -> Array[(String, (Array[Interval]) -> Array[Placement])]
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -42,6 +50,21 @@ pub(all) struct Interval {
   start : Double
   end : Double
   preferred_level : Int32?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Metrics {
+  intervals : Int32
+  rows : Int32
+  lower_bound : Int32
+  zero_length : Int32
+  overlaps : Int32
+  perturbations : Int32
+  moved_total : Int32
+  moved_max : Int32
+  with_preference : Int32
+  preference_misses : Int32
+  inversions : Int32
 }
 
 #derive(Eq, @debug.Debug)
@@ -67,5 +90,6 @@ pub(all) struct Placement {
 }
 
 // Type aliases
+pub type Strategy = (Array[Interval]) -> Array[Placement]
 
 // Traits

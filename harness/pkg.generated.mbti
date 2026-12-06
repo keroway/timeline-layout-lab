@@ -4,7 +4,11 @@ package "username/timeline-layout-lab/harness"
 // Values
 pub fn fixtures() -> Array[(String, String)]
 
+pub fn markdown_report() -> String
+
 pub fn report(perturbations_per_kind? : Int32) -> String
+
+pub let report_perturbations_per_kind : Int32
 
 // Errors
 
