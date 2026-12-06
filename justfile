@@ -13,6 +13,7 @@ test:
     moon test --target js
     moon test --target native --package username/timeline-layout-lab
     moon test --target native --package username/timeline-layout-lab/adapter
+    moon test --target native --package username/timeline-layout-lab/harness
 
 # 整形と公開インターフェース（pkg.generated.mbti）の再生成。作業の最後に実行する
 fmt:
@@ -27,6 +28,10 @@ demo-build:
 fixtures timeline_dsl="../timeline-dsl": demo-build
     scripts/build-corpus.sh {{quote(timeline_dsl)}}
     scripts/sync-harness.sh
+
+# 全 fixture × 全戦略の評価指標を Markdown の表で出す（定義は docs/metrics.md）
+report:
+    moon run --target native cmd/report
 
 # 全 fixture × 全戦略（＋摂動版）の配置を native と js で出力し、一致を確認する
 compare:
@@ -48,6 +53,7 @@ check:
     moon test --target js
     moon test --target native --package username/timeline-layout-lab
     moon test --target native --package username/timeline-layout-lab/adapter
+    moon test --target native --package username/timeline-layout-lab/harness
     scripts/sync-harness.sh
     git diff --exit-code -- harness/
     scripts/compare.sh

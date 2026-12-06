@@ -17,8 +17,10 @@ fn strategy_lines(
   out : StringBuilder,
   intervals : Array[@lab.Interval],
 ) -> Unit {
-  placement_lines(out, "baseline_549", intervals, @lab.baseline_549(intervals))
-  placement_lines(out, "preferred", intervals, @lab.preferred(intervals))
+  for entry in @lab.strategies() {
+    let (name, strategy) = entry
+    placement_lines(out, name, intervals, strategy(intervals))
+  }
 }
 
 ///|
@@ -52,6 +54,64 @@ pub fn report(perturbations_per_kind~ : Int32 = 2) -> String {
         )
       }
       strategy_lines(out, perturbation.intervals)
+    }
+  }
+  out.to_string()
+}
+
+///|
+/// Perturbations per kind used by `markdown_report` for edit stability.
+pub let report_perturbations_per_kind : Int32 = 5
+
+///|
+/// `value` rounded to two decimals, without relying on backend formatting.
+fn two_decimals(value : Double) -> String {
+  let hundredths = (value * 100.0).round().to_int()
+  let fraction = hundredths % 100
+  "\{hundredths / 100}.\{if fraction < 10 { "0" } else { "" }}\{fraction}"
+}
+
+///|
+/// Fixture × strategy table of `@lab.evaluate`, in Markdown. Definitions of
+/// the columns are in `docs/metrics.md`.
+pub fn markdown_report() -> String {
+  let out = StringBuilder()
+  out.write_string(
+    "| fixture | strategy | intervals | rows | Δrows vs baseline | lower bound | zero-length | overlaps | moved mean | moved max | preference misses | inversions |\n",
+  )
+  out.write_string("|---|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|\n")
+  for entry in fixtures() {
+    let (name, text) = entry
+    let intervals = @lab.parse_fixture(text) catch {
+      @lab.FixtureError(message) => {
+        out.write_string("| \{name} | error: \{message} |||||||||||\n")
+        continue
+      }
+    }
+    let perturbations = @lab.perturbations(
+      intervals, 1, report_perturbations_per_kind,
+    )
+    let mut baseline_rows = 0
+    for strategy_entry in @lab.strategies() {
+      let (strategy_name, strategy) = strategy_entry
+      let m = @lab.evaluate(intervals, strategy, perturbations)
+      if strategy_name == "baseline_549" {
+        baseline_rows = m.rows
+      }
+      let delta = m.rows - baseline_rows
+      let mean = if m.perturbations == 0 {
+        "-"
+      } else {
+        two_decimals(m.moved_total.to_double() / m.perturbations.to_double())
+      }
+      let misses = if m.with_preference == 0 {
+        "-"
+      } else {
+        "\{m.preference_misses}/\{m.with_preference}"
+      }
+      out.write_string(
+        "| \{name} | \{strategy_name} | \{m.intervals} | \{m.rows} | \{if delta > 0 { "+" } else { "" }}\{delta} | \{m.lower_bound} | \{m.zero_length} | \{m.overlaps} | \{mean} | \{m.moved_max} | \{misses} | \{m.inversions} |\n",
+      )
     }
   }
   out.to_string()
