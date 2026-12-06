@@ -54,3 +54,38 @@ test "no strategy overlaps on any fixture" {
     }
   }
 }
+
+///|
+test "demo_json shows every strategy and highlights what an edit moved" {
+  guard @json.parse(@harness.demo_json("corpus/japanese_history.json", 0))
+    is Object(result) else {
+    fail("not an object")
+  }
+  assert_true(
+    result.get("fixture") is Some(String("corpus/japanese_history.json")),
+  )
+  assert_true(result.get("perturbation") is Some(Number(0, ..)))
+  guard result.get("strategies") is Some(Array(strategies)) else {
+    fail("no strategies")
+  }
+  assert_eq(strategies.length(), @lab.strategies().length())
+  guard strategies[0] is Object(baseline) &&
+    baseline.get("moved") is Some(Array(moved)) else {
+    fail("no moved list")
+  }
+  // perturb-add-1 pushes later spans of the jidai lane down under the
+  // baseline; the edited interval itself is not listed.
+  assert_true(moved.length() > 0)
+  assert_false(moved.iter().any(id => id is String("perturb-add-1")))
+}
+
+///|
+test "demo_json falls back to the first fixture and no edit" {
+  guard @json.parse(@harness.demo_json("missing.json", 99)) is Object(result) else {
+    fail("not an object")
+  }
+  assert_true(
+    result.get("fixture") is Some(String("baseline-549/overlapping-spans.json")),
+  )
+  assert_true(result.get("perturbation") is Some(Number(-1, ..)))
+}

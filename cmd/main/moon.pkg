@@ -1,5 +1,5 @@
 import {
-  "username/timeline-layout-lab" @layout,
+  "username/timeline-layout-lab/harness",
 }
 
 pkgtype(kind: "executable")

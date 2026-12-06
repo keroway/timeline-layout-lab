@@ -14,6 +14,8 @@ just compare   # 全 fixture × 全戦略の配置が native と js で一致す
 
 `fixtures/corpus/` は `just fixtures` が本体 `timeline-dsl/examples` の IR から生成した実データの fixture で、`adapter/` パッケージが IR を fixture v2 に変換します（本体の小数年換算を移植した読み取り専用アダプター）。
 
-`demo/index.html` は fixture を読み込んで並べ替え、JSON のまま MoonBit の JS 出力へ渡し、返った全戦略（本体 #549 と同等の baseline_549、希望の行を制約付きで尊重する preferred_first）の配置をレーンごとに表示します。MoonBit 側は `@json` で fixture を読み、不正な入力は既定値に落とさずエラーにします。年は負値や小数も扱える座標計算です。
+`demo/index.html` は fixture（コーパスを含む）を選んで全戦略の配置を横に並べ、`just report` の指標と一緒に表示します。摂動版（1 件の追加・削除・延長・短縮）を選ぶと、編集後の配置で行が変わった区間を強調します。MoonBit 側は `@json` で fixture を読み、不正な入力は既定値に落とさずエラーにします。年は負値や小数も扱える座標計算です。
+
+![全戦略の比較表示](docs/images/demo-compare.png)
 
 最初の実験では Timeline DSL のパーサー、SVG レンダラー、既存製品のソースは扱いません。次の段階の計画（本体のサブ行配置を基準線に、別の配置戦略を比べる）は [`plans/README.md`](plans/README.md) にあります。
