@@ -129,3 +129,28 @@ test "preferred_first equals the baseline without wishes" {
     )
   }
 }
+
+///|
+test "inverted ends are clamped like the baseline" {
+  let intervals = [wish("a", 0, 2, 5, None), wish("b", 1, 3, 1, None)]
+  assert_eq(levels(intervals), [0, 1])
+  assert_eq(
+    levels(intervals),
+    @timeline-layout-lab.baseline_549(intervals).map(placement => {
+      placement.level
+    }),
+  )
+}
+
+///|
+test "a far-away wish does not allocate the rows below it" {
+  assert_eq(levels([wish("a", 0, 0, 5, Some(2147483647))]), [2147483647])
+}
+
+///|
+test "a negative wish counts as no wish" {
+  assert_eq(
+    levels([wish("a", 0, 0, 5, Some(-1)), wish("b", 1, 2, 7, Some(0))]),
+    [1, 0],
+  )
+}

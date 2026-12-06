@@ -4,7 +4,9 @@
 /// The fields mirror what `timeline-dsl` uses when it stacks bars inside a
 /// lane: the semantic `lane` declared in the DSL, the item's position in the
 /// IR (`order`, used to break ties), and fractional-year coordinates.
-/// `preferred_level` is a sub-row requested by an authoring or grouping tool.
+/// `preferred_level` is a sub-row requested by an authoring or grouping tool;
+/// fixtures only allow non-negative values, and strategies treat a negative
+/// one as no request.
 #derive(Eq, Debug)
 pub(all) struct Interval {
   id : String

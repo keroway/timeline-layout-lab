@@ -1,39 +1,61 @@
 ///|
+/// `end` clamped to `end.max(start)`, as `baseline_549` does.
+fn clamped_end(interval : Interval) -> Double {
+  if interval.end < interval.start {
+    interval.start
+  } else {
+    interval.end
+  }
+}
+
+///|
 fn collides(left : Interval, right : Interval) -> Bool {
-  left.start < right.end && right.start < left.end
+  left.start < clamped_end(right) && right.start < clamped_end(left)
 }
 
 ///|
-/// The lowest sub-row in `rows` where `interval` collides with nothing, or
-/// `rows.length()` when every existing sub-row is taken.
-fn lowest_free_row(rows : Array[Array[Interval]], interval : Interval) -> Int32 {
-  for level, row in rows {
-    if !row.iter().any(placed => collides(placed, interval)) {
-      return level
-    }
-  }
-  rows.length()
+/// Sub-rows of one lane, keyed by level. Only levels in use are stored, so a
+/// far-away wish (e.g. level 2147483647) costs one entry, not that many rows.
+priv struct Rows {
+  by_level : Map[Int32, Array[Interval]]
 }
 
 ///|
-fn place(
-  rows : Array[Array[Interval]],
-  level : Int32,
-  interval : Interval,
-) -> Unit {
-  while rows.length() <= level {
-    rows.push([])
+fn Rows::free(self : Rows, level : Int32, interval : Interval) -> Bool {
+  match self.by_level.get(level) {
+    Some(row) => !row.iter().any(placed => collides(placed, interval))
+    None => true
   }
-  rows[level].push(interval)
+}
+
+///|
+/// The lowest sub-row where `interval` collides with nothing. At most
+/// `by_level.length()` rows can be occupied below it, so the loop ends.
+fn Rows::lowest_free(self : Rows, interval : Interval) -> Int32 {
+  let mut level = 0
+  while !self.free(level, interval) {
+    level += 1
+  }
+  level
+}
+
+///|
+fn Rows::place(self : Rows, level : Int32, interval : Interval) -> Unit {
+  match self.by_level.get(level) {
+    Some(row) => row.push(interval)
+    None => self.by_level.set(level, [interval])
+  }
 }
 
 ///|
 /// Treat `preferred_level` as a constrained wish (#8).
 ///
-/// Inside each lane, intervals with a `preferred_level` are placed first, in
+/// Inside each lane, intervals with a non-negative `preferred_level` are
+/// placed first, in
 /// input order, on that sub-row when nothing placed there collides with them.
-/// Then the rest — intervals without a preference and those whose wish
-/// collided — go, in input order, to the lowest sub-row with no collision.
+/// Then the rest — intervals without a preference (a negative level counts as
+/// none) and those whose wish collided — go, in input order, to the lowest
+/// sub-row with no collision. `end` is clamped to `end.max(start)`.
 ///
 /// The input must be sorted by `(lane, start, end, order)`. Without any
 /// preference this is exactly `baseline_549` (touching intervals share a
@@ -41,24 +63,22 @@ fn place(
 /// intervals in the same lane and sub-row ever collide.
 pub fn preferred_first(intervals : Array[Interval]) -> Array[Placement] {
   let levels : Array[Int32] = Array::make(intervals.length(), -1)
-  let lanes : Map[String, Array[Array[Interval]]] = Map([])
+  let lanes : Map[String, Rows] = Map([])
   let rows_of = (lane : String) => {
     match lanes.get(lane) {
       Some(rows) => rows
       None => {
-        let rows = []
+        let rows = { by_level: Map([]), }
         lanes.set(lane, rows)
         rows
       }
     }
   }
   for index, interval in intervals {
-    guard interval.preferred_level is Some(wish) else { continue }
+    guard interval.preferred_level is Some(wish) && wish >= 0 else { continue }
     let rows = rows_of(interval.lane)
-    let taken = wish < rows.length() &&
-      rows[wish].iter().any(placed => collides(placed, interval))
-    if !taken {
-      place(rows, wish, interval)
+    if rows.free(wish, interval) {
+      rows.place(wish, interval)
       levels[index] = wish
     }
   }
@@ -67,8 +87,8 @@ pub fn preferred_first(intervals : Array[Interval]) -> Array[Placement] {
       continue
     }
     let rows = rows_of(interval.lane)
-    let level = lowest_free_row(rows, interval)
-    place(rows, level, interval)
+    let level = rows.lowest_free(interval)
+    rows.place(level, interval)
     levels[index] = level
   }
   intervals.mapi((index, interval) => Placement::{
