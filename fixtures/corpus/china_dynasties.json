@@ -1,0 +1,12 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/china_dynasties.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"span:han","lane":"han","order":1,"start":-206,"end":220.99880219028063},
+    {"id":"event_range:han:184","lane":"han","order":6,"start":184,"end":204.99880219028063},
+    {"id":"span:qin","lane":"qin","order":0,"start":-221,"end":-205.00119780971937},
+    {"id":"span:sanguo","lane":"sanguo","order":2,"start":220,"end":280.9988021902806},
+    {"id":"event_range:sanguo:228","lane":"sanguo","order":7,"start":228,"end":234.99880219028063}
+  ]
+}

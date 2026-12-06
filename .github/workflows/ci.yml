@@ -51,9 +51,11 @@ jobs:
       - name: Test (js)
         run: moon test --target js
 
-      # cmd/main は extern "js" を持つ JS 専用パッケージなので native はルートパッケージ限定。
+      # cmd/* は extern "js" を持つ JS 専用パッケージなので native はライブラリパッケージ限定。
       - name: Test (native)
-        run: moon test --target native --package username/timeline-layout-lab
+        run: |
+          moon test --target native --package username/timeline-layout-lab
+          moon test --target native --package username/timeline-layout-lab/adapter
 
-      - name: Shellcheck (post-stop-check.sh)
-        run: shellcheck .claude/hooks/post-stop-check.sh
+      - name: Shellcheck
+        run: shellcheck .claude/hooks/post-stop-check.sh scripts/build-corpus.sh

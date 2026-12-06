@@ -1,0 +1,9 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/fictional_empire.tdsl","tdsl_version":"tdsl 3.0.1","timeline_dsl_commit":"2a74e8634732b698f3bc30022225ba10e0e11c5e"},
+  "intervals": [
+    {"id":"range:black_mist","lane":"incidents","order":2,"start":1175,"end":1180.9988021902807},
+    {"id":"span:arcadia","lane":"kingdom","order":0,"start":1001,"end":1180.9988021902807}
+  ]
+}

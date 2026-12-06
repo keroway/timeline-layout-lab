@@ -12,6 +12,7 @@ build:
 test:
     moon test --target js
     moon test --target native --package username/timeline-layout-lab
+    moon test --target native --package username/timeline-layout-lab/adapter
 
 # 整形と公開インターフェース（pkg.generated.mbti）の再生成。作業の最後に実行する
 fmt:
@@ -21,6 +22,10 @@ fmt:
 # デモ用の JS 出力（demo/index.html は debug ビルドの固定パスを import する）
 demo-build:
     moon build --target js
+
+# timeline-dsl/examples を tdsl build --offline で fixture v2 に変換し fixtures/corpus/ に書く
+fixtures timeline_dsl="../timeline-dsl": demo-build
+    scripts/build-corpus.sh {{quote(timeline_dsl)}}
 
 # リポジトリルートで HTTP サーバーを起動し /demo/ を開く
 serve: demo-build
@@ -35,5 +40,6 @@ check:
     git diff --exit-code -- '*.mbti'
     moon test --target js
     moon test --target native --package username/timeline-layout-lab
-    shellcheck .claude/hooks/post-stop-check.sh
+    moon test --target native --package username/timeline-layout-lab/adapter
+    shellcheck .claude/hooks/post-stop-check.sh scripts/build-corpus.sh
     typos

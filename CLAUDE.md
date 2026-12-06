@@ -15,7 +15,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```sh
 moon check                                                          # 型検査
 moon test --target js                                               # 全テスト（既定ターゲット）
-moon test --target native --package username/timeline-layout-lab    # native はルートパッケージ限定
+moon test --target native --package username/timeline-layout-lab    # native はライブラリパッケージ限定（adapter も同様に指定）
 moon test --target js -p username/timeline-layout-lab -f timeline-layout-lab_test.mbt -i 0   # 単一テスト（ファイル内の 0 始まり index）
 moon test --update                                                  # スナップショット更新
 moon build --target js                                              # デモ用の JS 出力
@@ -23,7 +23,10 @@ python3 -m http.server 8080 --bind 127.0.0.1                                    
 moon info && moon fmt                                               # 作業の最後に必ず実行
 ```
 
-- native テストに `--package` が要るのは、`cmd/main` が `extern "js"` を持つ JS 専用パッケージだから。
+- native テストに `--package` が要るのは、`cmd/main` と `cmd/ir2fixture` が `extern "js"` を持つ JS 専用パッケージだから。
+  ライブラリパッケージ（ルートと `adapter/`）を足したら `justfile` と `ci.yml` の native テストにも足す。
+- `just fixtures` は隣接の `../timeline-dsl/examples/*.tdsl` を `tdsl build --offline` で変換し
+  `fixtures/corpus/` を作り直す（`tdsl` と `node` が要る）。手で編集しない。
 - `moon info` は `pkg.generated.mbti`（公開インターフェース）を再生成する。手で編集しない。
   差分が出なければ外部から見える変更は無い。差分が出たら意図どおりか確認する。
 - `moon ide`（`peek-def` / `outline` / `find-references`）でコードを辿れる。
@@ -41,6 +44,15 @@ moon info && moon fmt                                               # 作業の�
 ## アーキテクチャ
 
 データは次の順に流れる。境界が 3 つあり、それぞれ契約が違う。
+
+0. **`adapter/`（読み取り専用の IR アダプター）** — `tdsl build` の IR JSON を fixture v2 に変換する。
+   `span` / `event_range` だけを取り込み（`event` は捨てるが `order` は `items[]` 上の index のまま）、
+   小数年は本体の `start_frac_with_second` / `end_frac_with_second`（`end_frac` は年・月・日の末尾まで含む）を
+   演算順まで同じに移植し、`end.max(start)` に丸め、`(lane, start, end, order)` で並べる。
+   `cmd/ir2fixture`（Node 専用）と `scripts/build-corpus.sh` が `fixtures/corpus/` を生成する。
+   各 fixture の `meta` に元ファイル・`tdsl --version`・timeline-dsl の commit を記録し、
+   Wikidata が要る例と棒の無い例は `fixtures/corpus/SKIPPED.md` に理由を残す。
+   本体の換算が変わると黙ってずれるので、`tdsl` を上げたら `just fixtures` の差分を確認する。
 
 1. **`fixtures/intervals.json`** — `TimelineIr` 全体ではなく、表示検討に必要な区間だけを正規化した
    アダプター境界（`adapter: "timeline-ir-subset-v2"`）。各区間は `id`・`lane`（DSL の意味的なレーン）・
