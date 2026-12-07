@@ -20,5 +20,12 @@
       matchUpdateTypes: ["minor", "patch"],
       groupName: "github-actions",
     },
+    {
+      description: "runner は ubuntu-24.04 に固定する（ワークスペース共通方針、timeline-dsl#1016 で 26.04 移行を検討）。共有 workflow の actionlint が ubuntu-26.04 を未知のラベルとして落とすため、major 更新は止める",
+      matchManagers: ["github-actions"],
+      matchDepNames: ["ubuntu"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
   ],
 }
