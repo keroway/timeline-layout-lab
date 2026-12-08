@@ -21,6 +21,22 @@
 | preference misses | `preferredLevel` を持つ区間のうち、その行に置かれなかった数 / 持つ区間の数（無ければ `-`） | 小さい |
 | inversions | 同じレーンで、長い方の区間が短い方より下の行（大きい level）にある組の数 | 小さい |
 
+## コーパスの集計
+
+`just report` は明細の前に `fixtures/corpus/` だけを集計した表を出す（`harness/summary.mbt` の `corpus_summary`）。
+
+| 項目 | 定義 |
+|---|---|
+| 3 行以上に積まれるレーン | `baseline_549` の行数が 3 以上のレーンを全 fixture で数えた合計 |
+| longest_first の改善率 | `(基準線の moved mean の平均 − longest_first の平均) / 基準線の平均`。丸め前の値で計算する |
+| 判定表の該当行 | `plans/README.md` の判定表を上から当てはめた結果。浮動小数の誤差だけを吸収する（1e-9） |
+| moved mean の平均 | fixture ごとの moved mean を、fixture を等しい重みで平均した値 |
+| moved max / edit Δrows max の最大 | 全 fixture での最大 |
+| Δrows 合計 / inversions 合計 | 初期配置の値の合計 |
+| 勝ち / 負け / 同じ | moved mean が `baseline_549` より小さい / 大きい / 等しい fixture の数 |
+
+同じ集計を、レーンの最大の行数（`baseline_549`）が 1〜2 の fixture と 3 以上の fixture に分けても出す。
+
 ## 補足
 
 - **行数は改善対象にしない。** 開始順の貪欲法は区間グラフ彩色で最適なので、正の長さの区間だけからなるレーンでは
