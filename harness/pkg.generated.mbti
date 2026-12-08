@@ -1,7 +1,13 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "username/timeline-layout-lab/harness"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
+pub fn corpus_summary() -> String
+
 pub fn demo_json(String, Int32) -> String
 
 pub fn fixtures() -> Array[(String, String)]
@@ -12,9 +18,17 @@ pub fn report(perturbations_per_kind? : Int32) -> String
 
 pub let report_perturbations_per_kind : Int32
 
+pub fn verdict(deep_lanes~ : Int32, baseline_mean~ : Double, candidate_mean~ : Double, candidate_edit_extra_rows_max~ : Int32) -> Verdict
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Verdict {
+  TooSmall
+  Propose
+  Reject
+}
 
 // Type aliases
 
