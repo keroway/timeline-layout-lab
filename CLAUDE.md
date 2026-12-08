@@ -10,6 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 実験の目的・順序・状態は [`plans/README.md`](plans/README.md) が正本（各段階の仕様は Issue 本文）。
 本体のサブ行配置（keroway/timeline-dsl#549）を基準線として再現し、別の配置戦略と比べる。
 2026-12-07 に計画の全段階を終え、「本体へは提案しない」と結論した（[`docs/findings.md`](docs/findings.md)）。
+2026-12-08 からの第 2 期は、コーパスを育ててこの結論を事前に決めた基準で確定させ、lab を閉じる。
 
 ## コマンド
 
