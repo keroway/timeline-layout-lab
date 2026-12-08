@@ -1,5 +1,7 @@
 # 実験計画: 本体より良いサブ行配置戦略を探す
 
+**状態: 凍結（2026-12-08）。** 結論は末尾の「第 2 期の結論」。
+
 2026-12-05 策定（第 2 期は 2026-12-08、末尾の節）。各段階の仕様は Issue 本文が正本で、このファイルは目的・判断・順序・状態だけを持つ。
 
 ## 目的
@@ -95,7 +97,7 @@
 | 1 | [#25](https://github.com/keroway/timeline-layout-lab/issues/25) | 判定基準を事前に固定する | なし | DONE |
 | 2 | [#26](https://github.com/keroway/timeline-layout-lab/issues/26) | Wikidata 由来の実データでコーパスを拡充する | #25 | DONE |
 | 3 | [#27](https://github.com/keroway/timeline-layout-lab/issues/27) | 判定に使うコーパス集計と規模別・対比較の表を `just report` に足す | #25 | DONE |
-| 4 | [#28](https://github.com/keroway/timeline-layout-lab/issues/28) | 再評価し、判定して lab を閉じる | #26, #27 | TODO |
+| 4 | [#28](https://github.com/keroway/timeline-layout-lab/issues/28) | 再評価し、判定して lab を閉じる | #26, #27 | DONE |
 
 #26 と #27 は並行できる。
 
@@ -105,3 +107,9 @@
   乱数で作る合成データは判定に使わない。
 - **Wikidata の内容は変わる。** fixture をコミットし、`meta` に QID・取得日・`tdsl --version` を残して、
   評価をネットワーク無しで再現できるようにする。
+
+## 第 2 期の結論（2026-12-08）
+
+判定表の **「提案しない」** に該当した（3 行以上のレーン 40、`longest_first` の改善率 -37.3%、
+edit Δrows max の最大 2）。本体への提案 Issue は起票せず、lab を凍結する。
+根拠と再検討の条件は [`docs/findings.md`](../docs/findings.md)。
