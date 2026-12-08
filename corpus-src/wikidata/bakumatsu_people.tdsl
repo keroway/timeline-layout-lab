@@ -1,0 +1,104 @@
+timeline "幕末の人物の生没" {
+    title "幕末の人物の生没";
+    unit year;
+    range 1803..1933;
+    calendar proleptic_gregorian;
+}
+
+lane "項目" as main { kind custom; order 10; }
+
+import wikidata as wd {
+    entity Q378450 as q378450;
+    entity Q310462 as q310462;
+    entity Q356118 as q356118;
+    entity Q696402 as q696402;
+    entity Q700310 as q700310;
+    entity Q700470 as q700470;
+    entity Q559747 as q559747;
+    entity Q428200 as q428200;
+    entity Q287657 as q287657;
+    entity Q467334 as q467334;
+    policy merge_by_source;
+}
+
+map wd.q378450 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q310462 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q356118 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q696402 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q700310 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q700470 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q559747 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q428200 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q287657 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q467334 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+

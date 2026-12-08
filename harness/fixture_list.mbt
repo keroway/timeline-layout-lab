@@ -29,6 +29,86 @@ pub fn fixtures() -> Array[(String, String)] {
     (
       "corpus/time_range_chart_pagination.json", fixture_corpus_time_range_chart_pagination,
     ),
+    (
+      "corpus/wikidata/ancient_near_east.json", fixture_corpus_wikidata_ancient_near_east,
+    ),
+    (
+      "corpus/wikidata/bakumatsu_people.json", fixture_corpus_wikidata_bakumatsu_people,
+    ),
+    (
+      "corpus/wikidata/baroque_composers.json", fixture_corpus_wikidata_baroque_composers,
+    ),
+    (
+      "corpus/wikidata/british_monarchs.json", fixture_corpus_wikidata_british_monarchs,
+    ),
+    (
+      "corpus/wikidata/china_dynasties.json", fixture_corpus_wikidata_china_dynasties,
+    ),
+    (
+      "corpus/wikidata/europe_states.json", fixture_corpus_wikidata_europe_states,
+    ),
+    (
+      "corpus/wikidata/example_china_dynasties_filtered.json", fixture_corpus_wikidata_example_china_dynasties_filtered,
+    ),
+    (
+      "corpus/wikidata/example_china_with_import.json", fixture_corpus_wikidata_example_china_with_import,
+    ),
+    (
+      "corpus/wikidata/example_officeholder_wikidata.json", fixture_corpus_wikidata_example_officeholder_wikidata,
+    ),
+    (
+      "corpus/wikidata/example_template_apply_example.json", fixture_corpus_wikidata_example_template_apply_example,
+    ),
+    (
+      "corpus/wikidata/greek_philosophers.json", fixture_corpus_wikidata_greek_philosophers,
+    ),
+    (
+      "corpus/wikidata/impressionists.json", fixture_corpus_wikidata_impressionists,
+    ),
+    (
+      "corpus/wikidata/india_empires.json", fixture_corpus_wikidata_india_empires,
+    ),
+    (
+      "corpus/wikidata/islamic_dynasties.json", fixture_corpus_wikidata_islamic_dynasties,
+    ),
+    ("corpus/wikidata/korea_states.json", fixture_corpus_wikidata_korea_states),
+    (
+      "corpus/wikidata/mathematicians.json", fixture_corpus_wikidata_mathematicians,
+    ),
+    (
+      "corpus/wikidata/meiji_writers.json", fixture_corpus_wikidata_meiji_writers,
+    ),
+    (
+      "corpus/wikidata/modern_philosophers.json", fixture_corpus_wikidata_modern_philosophers,
+    ),
+    (
+      "corpus/wikidata/offices_germany.json", fixture_corpus_wikidata_offices_germany,
+    ),
+    (
+      "corpus/wikidata/offices_japan.json", fixture_corpus_wikidata_offices_japan,
+    ),
+    ("corpus/wikidata/offices_uk.json", fixture_corpus_wikidata_offices_uk),
+    ("corpus/wikidata/offices_us.json", fixture_corpus_wikidata_offices_us),
+    ("corpus/wikidata/physicists.json", fixture_corpus_wikidata_physicists),
+    (
+      "corpus/wikidata/renaissance_artists.json", fixture_corpus_wikidata_renaissance_artists,
+    ),
+    (
+      "corpus/wikidata/roman_emperors.json", fixture_corpus_wikidata_roman_emperors,
+    ),
+    (
+      "corpus/wikidata/romantic_composers.json", fixture_corpus_wikidata_romantic_composers,
+    ),
+    (
+      "corpus/wikidata/sengoku_lords.json", fixture_corpus_wikidata_sengoku_lords,
+    ),
+    (
+      "corpus/wikidata/tang_emperors.json", fixture_corpus_wikidata_tang_emperors,
+    ),
+    (
+      "corpus/wikidata/tokugawa_shoguns.json", fixture_corpus_wikidata_tokugawa_shoguns,
+    ),
+    ("corpus/wikidata/wars_20c.json", fixture_corpus_wikidata_wars_20c),
     ("corpus/world_wars.json", fixture_corpus_world_wars),
     ("intervals.json", fixture_intervals),
   ]

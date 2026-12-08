@@ -1,0 +1,71 @@
+timeline "アメリカ大統領経験者の役職" {
+  title "アメリカ大統領経験者の役職";
+  unit year;
+  range 1800..2030;
+  calendar proleptic_gregorian;
+}
+
+lane "ドワイト・D・アイゼンハワー" as q9916 { kind person; order 10; }
+lane "ジョン・F・ケネディ" as q9696 { kind person; order 20; }
+lane "リンドン・ジョンソン" as q9640 { kind person; order 30; }
+lane "リチャード・ニクソン" as q9588 { kind person; order 40; }
+lane "ジェラルド・R・フォード" as q9582 { kind person; order 50; }
+lane "ジョージ・H・W・ブッシュ" as q23505 { kind person; order 60; }
+
+import wikidata as wd {
+  entity Q9916 as q9916;
+  entity Q9696 as q9696;
+  entity Q9640 as q9640;
+  entity Q9588 as q9588;
+  entity Q9582 as q9582;
+  entity Q23505 as q23505;
+  policy merge_by_source;
+}
+
+map wd.q9916 to span {
+  lane q9916;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q9696 to span {
+  lane q9696;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q9640 to span {
+  lane q9640;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q9588 to span {
+  lane q9588;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q9582 to span {
+  lane q9582;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q23505 to span {
+  lane q23505;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}

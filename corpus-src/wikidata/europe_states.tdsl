@@ -1,0 +1,95 @@
+timeline "ヨーロッパの帝国・王国" {
+    title "ヨーロッパの帝国・王国";
+    unit year;
+    range 375..1937;
+    calendar proleptic_gregorian;
+}
+
+lane "項目" as main { kind custom; order 10; }
+
+import wikidata as wd {
+    entity Q42834 as q42834;
+    entity Q12544 as q12544;
+    entity Q146246 as q146246;
+    entity Q12548 as q12548;
+    entity Q4948 as q4948;
+    entity Q45670 as q45670;
+    entity Q172107 as q172107;
+    entity Q34266 as q34266;
+    entity Q131964 as q131964;
+    policy merge_by_source;
+}
+
+map wd.q42834 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q12544 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q146246 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q12548 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q4948 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q45670 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q172107 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q34266 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q131964 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+

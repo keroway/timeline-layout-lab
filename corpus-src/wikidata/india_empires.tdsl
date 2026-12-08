@@ -1,0 +1,94 @@
+timeline "インドの王朝・帝国" {
+    title "インドの王朝・帝国";
+    unit year;
+    range -342..1877;
+    calendar proleptic_gregorian;
+}
+
+lane "項目" as main { kind custom; order 10; }
+
+import wikidata as wd {
+    entity Q62943 as q62943;
+    entity Q25979 as q25979;
+    entity Q5257 as q5257;
+    entity Q11774 as q11774;
+    entity Q151148 as q151148;
+    entity Q229411 as q229411;
+    entity Q167639 as q167639;
+    entity Q33296 as q33296;
+    entity Q18456815 as q18456815;
+    policy merge_by_source;
+}
+
+map wd.q62943 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q25979 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q5257 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q11774 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q151148 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q229411 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q167639 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q33296 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q18456815 to event {
+    lane main;
+    time claim(P571).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // 候補不足のため inception を暫定使用（要確認）
+
+

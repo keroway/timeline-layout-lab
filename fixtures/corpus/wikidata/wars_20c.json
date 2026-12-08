@@ -1,0 +1,17 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/wars_20c.tdsl","qids":"Q159950,Q361,Q79911,Q10859,Q170314,Q362,Q8663,Q8740,Q82664,Q37643","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"event_range:q159950:1904","lane":"main","order":0,"start":1904,"end":1905.9988021902807},
+    {"id":"event_range:q361:1914","lane":"main","order":1,"start":1914,"end":1918.9988021902807},
+    {"id":"event_range:q79911:1917","lane":"main","order":2,"start":1917,"end":1922.9988021902807},
+    {"id":"event_range:q10859:1936","lane":"main","order":3,"start":1936,"end":1939.9988021902807},
+    {"id":"event_range:q170314:1937","lane":"main","order":4,"start":1937,"end":1945.9988021902807},
+    {"id":"event_range:q362:1939","lane":"main","order":5,"start":1939,"end":1945.9988021902807},
+    {"id":"event_range:q8663:1950","lane":"main","order":6,"start":1950,"end":1953.9988021902807},
+    {"id":"event_range:q8740:1955","lane":"main","order":7,"start":1955,"end":1975.9988021902807},
+    {"id":"event_range:q82664:1980","lane":"main","order":8,"start":1980,"end":1988.9988021902807},
+    {"id":"event_range:q37643:1990","lane":"main","order":9,"start":1990,"end":1991.9988021902807}
+  ]
+}

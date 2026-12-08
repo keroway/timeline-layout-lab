@@ -1,0 +1,16 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/roman_emperors.tdsl","qids":"Q1405,Q1407,Q1409,Q1411,Q1413,Q1419,Q1425,Q1427,Q1430","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q1405:-63","lane":"main","order":0,"start":-63,"end":14.99880219028063},
+    {"id":"span:q1407:-42","lane":"main","order":1,"start":-42,"end":37.99880219028063},
+    {"id":"span:q1411:-10","lane":"main","order":3,"start":-10,"end":54.99880219028063},
+    {"id":"span:q1419:9","lane":"main","order":5,"start":9,"end":79.99880219028063},
+    {"id":"span:q1409:12","lane":"main","order":2,"start":12,"end":41.99880219028063},
+    {"id":"span:q1413:37","lane":"main","order":4,"start":37,"end":68.99880219028063},
+    {"id":"span:q1425:53","lane":"main","order":6,"start":53,"end":117.99880219028063},
+    {"id":"span:q1427:76","lane":"main","order":7,"start":76,"end":138.99880219028063},
+    {"id":"span:q1430:121","lane":"main","order":8,"start":121,"end":180.99880219028063}
+  ]
+}

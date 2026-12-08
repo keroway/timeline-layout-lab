@@ -1,0 +1,95 @@
+timeline "物理学者" {
+    title "物理学者";
+    unit year;
+    range 1622..2008;
+    calendar proleptic_gregorian;
+}
+
+lane "項目" as main { kind custom; order 10; }
+
+import wikidata as wd {
+    entity Q935 as q935;
+    entity Q8750 as q8750;
+    entity Q9095 as q9095;
+    entity Q9021 as q9021;
+    entity Q937 as q937;
+    entity Q7085 as q7085;
+    entity Q9130 as q9130;
+    entity Q40904 as q40904;
+    entity Q39246 as q39246;
+    policy merge_by_source;
+}
+
+map wd.q935 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q8750 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q9095 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q9021 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q937 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q7085 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q9130 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q40904 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q39246 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+

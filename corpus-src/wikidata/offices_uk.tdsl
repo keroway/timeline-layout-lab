@@ -1,0 +1,71 @@
+timeline "イギリス首相経験者の役職" {
+  title "イギリス首相経験者の役職";
+  unit year;
+  range 1800..2030;
+  calendar proleptic_gregorian;
+}
+
+lane "ウィンストン・チャーチル" as q8016 { kind person; order 10; }
+lane "クレメント・アトリー" as q129006 { kind person; order 20; }
+lane "アンソニー・イーデン" as q128995 { kind person; order 30; }
+lane "ハロルド・マクミラン" as q128985 { kind person; order 40; }
+lane "ハロルド・ウィルソン" as q128956 { kind person; order 50; }
+lane "マーガレット・サッチャー" as q7416 { kind person; order 60; }
+
+import wikidata as wd {
+  entity Q8016 as q8016;
+  entity Q129006 as q129006;
+  entity Q128995 as q128995;
+  entity Q128985 as q128985;
+  entity Q128956 as q128956;
+  entity Q7416 as q7416;
+  policy merge_by_source;
+}
+
+map wd.q8016 to span {
+  lane q8016;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q129006 to span {
+  lane q129006;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q128995 to span {
+  lane q128995;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q128985 to span {
+  lane q128985;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q128956 to span {
+  lane q128956;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q7416 to span {
+  lane q7416;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}

@@ -1,0 +1,17 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/bakumatsu_people.tdsl","qids":"Q378450,Q310462,Q356118,Q696402,Q700310,Q700470,Q559747,Q428200,Q287657,Q467334","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q700470:1823","lane":"main","order":5,"start":1823,"end":1899.9988021902807},
+    {"id":"span:q428200:1825","lane":"main","order":7,"start":1825,"end":1883.9988021902807},
+    {"id":"span:q310462:1828","lane":"main","order":1,"start":1828,"end":1877.9988021902807},
+    {"id":"span:q559747:1830","lane":"main","order":6,"start":1830,"end":1859.9988021902807},
+    {"id":"span:q356118:1830","lane":"main","order":2,"start":1830,"end":1878.9988021902807},
+    {"id":"span:q696402:1833","lane":"main","order":3,"start":1833,"end":1877.9988021902807},
+    {"id":"span:q467334:1834","lane":"main","order":9,"start":1834,"end":1868.9988021902807},
+    {"id":"span:q378450:1836","lane":"main","order":0,"start":1836,"end":1867.9988021902807},
+    {"id":"span:q287657:1837","lane":"main","order":8,"start":1837,"end":1913.9988021902807},
+    {"id":"span:q700310:1839","lane":"main","order":4,"start":1839,"end":1867.9988021902807}
+  ]
+}

@@ -1,0 +1,104 @@
+timeline "20世紀の戦争" {
+    title "20世紀の戦争";
+    unit year;
+    range 1884..2011;
+    calendar proleptic_gregorian;
+}
+
+lane "項目" as main { kind custom; order 10; }
+
+import wikidata as wd {
+    entity Q159950 as q159950;
+    entity Q361 as q361;
+    entity Q79911 as q79911;
+    entity Q10859 as q10859;
+    entity Q170314 as q170314;
+    entity Q362 as q362;
+    entity Q8663 as q8663;
+    entity Q8740 as q8740;
+    entity Q82664 as q82664;
+    entity Q37643 as q37643;
+    policy merge_by_source;
+}
+
+map wd.q159950 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q361 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q79911 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q10859 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q170314 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q362 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q8663 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q8740 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q82664 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+map wd.q37643 to event_range {
+    lane main;
+    start claim(P580).year;
+    end claim(P582).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // start time/end time を利用
+
+

@@ -1,0 +1,16 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/tokugawa_shoguns.tdsl","qids":"Q171977,Q314464,Q314481,Q323422,Q313745,Q366734,Q319664,Q439717,Q287657","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q171977:1543","lane":"main","order":0,"start":1543,"end":1616.9988021902807},
+    {"id":"span:q314464:1579","lane":"main","order":1,"start":1579,"end":1632.9988021902807},
+    {"id":"span:q314481:1604","lane":"main","order":2,"start":1604,"end":1651.9988021902807},
+    {"id":"span:q323422:1641","lane":"main","order":3,"start":1641,"end":1680.9988021902807},
+    {"id":"span:q313745:1646","lane":"main","order":4,"start":1646,"end":1709.9988021902807},
+    {"id":"span:q366734:1662","lane":"main","order":5,"start":1662,"end":1712.9988021902807},
+    {"id":"span:q319664:1684","lane":"main","order":6,"start":1684,"end":1751.9988021902807},
+    {"id":"span:q439717:1773","lane":"main","order":7,"start":1773,"end":1841.9988021902807},
+    {"id":"span:q287657:1837","lane":"main","order":8,"start":1837,"end":1913.9988021902807}
+  ]
+}

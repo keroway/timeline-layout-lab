@@ -1,0 +1,71 @@
+timeline "西ドイツ・ドイツの首相経験者の役職" {
+  title "西ドイツ・ドイツの首相経験者の役職";
+  unit year;
+  range 1800..2030;
+  calendar proleptic_gregorian;
+}
+
+lane "コンラート・アデナウアー" as q2492 { kind person; order 10; }
+lane "ルートヴィヒ・エアハルト" as q2496 { kind person; order 20; }
+lane "クルト・ゲオルク・キージンガー" as q2512 { kind person; order 30; }
+lane "ヴィリー・ブラント" as q2514 { kind person; order 40; }
+lane "ヘルムート・シュミット" as q2516 { kind person; order 50; }
+lane "ヘルムート・コール" as q2518 { kind person; order 60; }
+
+import wikidata as wd {
+  entity Q2492 as q2492;
+  entity Q2496 as q2496;
+  entity Q2512 as q2512;
+  entity Q2514 as q2514;
+  entity Q2516 as q2516;
+  entity Q2518 as q2518;
+  policy merge_by_source;
+}
+
+map wd.q2492 to span {
+  lane q2492;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q2496 to span {
+  lane q2496;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q2512 to span {
+  lane q2512;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q2514 to span {
+  lane q2514;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q2516 to span {
+  lane q2516;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q2518 to span {
+  lane q2518;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}

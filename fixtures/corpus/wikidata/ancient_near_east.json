@@ -1,0 +1,16 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/ancient_near_east.tdsl","qids":"Q4461035,Q47690,Q41137,Q5406,Q624887,Q389688,Q93180,Q1986139,Q83891","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q4461035:-2334","lane":"main","order":0,"start":-2334,"end":-2153.0011978097195},
+    {"id":"span:q41137:-2025","lane":"main","order":2,"start":-2025,"end":-608.0011978097194},
+    {"id":"span:q47690:-1900","lane":"main","order":1,"start":-1900,"end":-538.0011978097194},
+    {"id":"event_range:q5406:-1700","lane":"main","order":3,"start":-1700,"end":-1199.0011978097193},
+    {"id":"span:q624887:-626","lane":"main","order":4,"start":-626,"end":-538.0011978097194},
+    {"id":"span:q389688:-550","lane":"main","order":5,"start":-550,"end":-329.0011978097194},
+    {"id":"span:q93180:-312","lane":"main","order":6,"start":-312,"end":-62.00119780971937},
+    {"id":"span:q1986139:-247","lane":"main","order":7,"start":-247,"end":224.99880219028063},
+    {"id":"span:q83891:224","lane":"main","order":8,"start":224,"end":651.9988021902806}
+  ]
+}

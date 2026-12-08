@@ -1,0 +1,10 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"examples/china_dynasties_filtered.tdsl","qids":"Q116795888,Q173082,Q3327860","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q173082:-60","lane":"dynasty","order":1,"start":-60,"end":106.99880219028063},
+    {"id":"span:q116795888:1","lane":"dynasty","order":0,"start":1,"end":700.9988021902806},
+    {"id":"span:q3327860:500","lane":"dynasty","order":2,"start":500,"end":1603.9988021902807}
+  ]
+}

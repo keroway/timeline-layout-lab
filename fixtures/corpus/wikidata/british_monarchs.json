@@ -1,0 +1,17 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/british_monarchs.tdsl","qids":"Q130805,Q131981,Q127318,Q130586,Q130822,Q9439,Q20875,Q269412,Q280856,Q9682","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q130805:1660","lane":"main","order":0,"start":1660,"end":1727.9988021902807},
+    {"id":"span:q131981:1683","lane":"main","order":1,"start":1683,"end":1760.9988021902807},
+    {"id":"span:q127318:1738","lane":"main","order":2,"start":1738,"end":1820.9988021902807},
+    {"id":"span:q130586:1762","lane":"main","order":3,"start":1762,"end":1830.9988021902807},
+    {"id":"span:q130822:1765","lane":"main","order":4,"start":1765,"end":1837.9988021902807},
+    {"id":"span:q9439:1819","lane":"main","order":5,"start":1819,"end":1901.9988021902807},
+    {"id":"span:q20875:1841","lane":"main","order":6,"start":1841,"end":1910.9988021902807},
+    {"id":"span:q269412:1865","lane":"main","order":7,"start":1865,"end":1936.9988021902807},
+    {"id":"span:q280856:1895","lane":"main","order":8,"start":1895,"end":1952.9988021902807},
+    {"id":"span:q9682:1926","lane":"main","order":9,"start":1926,"end":2022.9988021902807}
+  ]
+}

@@ -59,6 +59,10 @@ if [ -z "$(find "$STAGE" -name '*.json' -print -quit)" ]; then
   echo "build-corpus: no fixtures were produced; keeping $OUT" >&2
   exit 1
 fi
+# fixtures/corpus/wikidata/ needs the network (scripts/build-wikidata-corpus.sh).
+if [ -d "$OUT/wikidata" ]; then
+  cp -R "$OUT/wikidata" "$STAGE/"
+fi
 rm -rf "$OUT"
 mkdir -p "$(dirname "$OUT")"
 mv "$STAGE" "$OUT"
