@@ -35,6 +35,9 @@ moon info && moon fmt                                               # 作業の�
   生成する。fixture を足したら `scripts/sync-harness.sh`（`just fixtures` も最後に実行する）を回してコミットする。
 - `just fixtures` は隣接の `../timeline-dsl/examples/*.tdsl` を `tdsl build --offline` で変換し
   `fixtures/corpus/` を作り直す（`tdsl` と `node` が要る）。手で編集しない。
+- `just wikidata-fixtures` は `corpus-src/themes.tsv` の題材と、オフラインで解決できない本体の例を
+  Wikidata から取得して `fixtures/corpus/wikidata/` を作り直す（要ネットワーク）。`corpus-src/wikidata/*.tdsl` は
+  あれば再利用する。題材は第 2 期の判定用に固定してあるので、結果を見て足し引きしない（`corpus-src/README.md`）。
 - `moon info` は `pkg.generated.mbti`（公開インターフェース）を再生成する。手で編集しない。
   差分が出なければ外部から見える変更は無い。差分が出たら意図どおりか確認する。
 - `moon ide`（`peek-def` / `outline` / `find-references`）でコードを辿れる。
