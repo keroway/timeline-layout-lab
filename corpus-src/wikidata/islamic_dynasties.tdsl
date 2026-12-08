@@ -1,0 +1,94 @@
+timeline "イスラーム王朝" {
+    title "イスラーム王朝";
+    unit year;
+    range 641..1942;
+    calendar proleptic_gregorian;
+}
+
+lane "項目" as main { kind custom; order 10; }
+
+import wikidata as wd {
+    entity Q45646 as q45646;
+    entity Q12536 as q12536;
+    entity Q171740 as q171740;
+    entity Q160307 as q160307;
+    entity Q180114 as q180114;
+    entity Q282428 as q282428;
+    entity Q3708255 as q3708255;
+    entity Q12560 as q12560;
+    entity Q161205 as q161205;
+    policy merge_by_source;
+}
+
+map wd.q45646 to event {
+    lane main;
+    time claim(P571).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // 候補不足のため inception を暫定使用（要確認）
+
+map wd.q12536 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q171740 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q160307 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q180114 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q282428 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q3708255 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q12560 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q161205 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+

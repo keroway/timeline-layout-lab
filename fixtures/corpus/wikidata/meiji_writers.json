@@ -1,0 +1,16 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/meiji_writers.tdsl","qids":"Q356960,Q180903,Q237948,Q315152,Q1093783,Q464104,Q1038466,Q975273,Q22665","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q356960:1862","lane":"main","order":0,"start":1862,"end":1922.9988021902807},
+    {"id":"span:q22665:1864","lane":"main","order":8,"start":1864,"end":1909.9988021902807},
+    {"id":"span:q315152:1867","lane":"main","order":3,"start":1867,"end":1902.9988021902807},
+    {"id":"span:q180903:1867","lane":"main","order":1,"start":1867,"end":1916.9988021902807},
+    {"id":"span:q1038466:1867","lane":"main","order":6,"start":1867,"end":1947.9988021902807},
+    {"id":"span:q975273:1868","lane":"main","order":7,"start":1868,"end":1903.9988021902807},
+    {"id":"span:q237948:1872","lane":"main","order":2,"start":1872,"end":1896.9988021902807},
+    {"id":"span:q1093783:1872","lane":"main","order":4,"start":1872,"end":1943.9988021902807},
+    {"id":"span:q464104:1878","lane":"main","order":5,"start":1878,"end":1942.9988021902807}
+  ]
+}

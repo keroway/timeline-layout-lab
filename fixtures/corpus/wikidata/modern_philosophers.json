@@ -1,0 +1,15 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/modern_philosophers.tdsl","qids":"Q9191,Q35802,Q9353,Q9047,Q37160,Q9312,Q9235,Q9358","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q9191:1596","lane":"main","order":0,"start":1596,"end":1650.9988021902807},
+    {"id":"span:q35802:1632","lane":"main","order":1,"start":1632,"end":1677.9988021902807},
+    {"id":"span:q9353:1632","lane":"main","order":2,"start":1632,"end":1704.9988021902807},
+    {"id":"span:q9047:1646","lane":"main","order":3,"start":1646,"end":1716.9988021902807},
+    {"id":"span:q37160:1711","lane":"main","order":4,"start":1711,"end":1776.9988021902807},
+    {"id":"span:q9312:1724","lane":"main","order":5,"start":1724,"end":1804.9988021902807},
+    {"id":"span:q9235:1770","lane":"main","order":6,"start":1770,"end":1831.9988021902807},
+    {"id":"span:q9358:1844","lane":"main","order":7,"start":1844,"end":1900.9988021902807}
+  ]
+}

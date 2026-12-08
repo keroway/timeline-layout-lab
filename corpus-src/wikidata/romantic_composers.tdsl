@@ -1,0 +1,95 @@
+timeline "古典派・ロマン派の作曲家" {
+    title "古典派・ロマン派の作曲家";
+    unit year;
+    range 1712..1917;
+    calendar proleptic_gregorian;
+}
+
+lane "項目" as main { kind custom; order 10; }
+
+import wikidata as wd {
+    entity Q7349 as q7349;
+    entity Q254 as q254;
+    entity Q255 as q255;
+    entity Q7312 as q7312;
+    entity Q1268 as q1268;
+    entity Q7351 as q7351;
+    entity Q1511 as q1511;
+    entity Q7294 as q7294;
+    entity Q7315 as q7315;
+    policy merge_by_source;
+}
+
+map wd.q7349 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q254 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q255 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q7312 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q1268 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q7351 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q1511 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q7294 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+map wd.q7315 to span {
+    lane main;
+    start claim(P569).year;
+    end claim(P570).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // date of birth/date of death を利用
+
+

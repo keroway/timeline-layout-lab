@@ -1,0 +1,16 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/europe_states.tdsl","qids":"Q42834,Q12544,Q146246,Q12548,Q4948,Q45670,Q172107,Q34266,Q131964","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q42834:395","lane":"main","order":0,"start":395,"end":476.9988021902806},
+    {"id":"span:q12544:395","lane":"main","order":1,"start":395,"end":1453.9988021902807},
+    {"id":"span:q146246:481","lane":"main","order":2,"start":481,"end":843.9988021902806},
+    {"id":"span:q4948:697","lane":"main","order":4,"start":697,"end":1797.9988021902807},
+    {"id":"span:q12548:962","lane":"main","order":3,"start":962,"end":1806.9988021902807},
+    {"id":"span:q45670:1139","lane":"main","order":5,"start":1139,"end":1910.9988021902807},
+    {"id":"span:q172107:1569","lane":"main","order":6,"start":1569,"end":1795.9988021902807},
+    {"id":"span:q34266:1721","lane":"main","order":7,"start":1721,"end":1917.9988021902807},
+    {"id":"span:q131964:1804","lane":"main","order":8,"start":1804,"end":1867.9988021902807}
+  ]
+}

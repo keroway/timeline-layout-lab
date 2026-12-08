@@ -29,6 +29,11 @@ fixtures timeline_dsl="../timeline-dsl": demo-build
     scripts/build-corpus.sh {{quote(timeline_dsl)}}
     scripts/sync-harness.sh
 
+# Wikidata から fixtures/corpus/wikidata/ を作り直す（要ネットワーク。題材は corpus-src/themes.tsv）
+wikidata-fixtures timeline_dsl="../timeline-dsl": demo-build
+    scripts/build-wikidata-corpus.sh {{quote(timeline_dsl)}}
+    scripts/sync-harness.sh
+
 # 全 fixture × 全戦略の評価指標を Markdown の表で出す（定義は docs/metrics.md）
 report:
     moon run --target native cmd/report

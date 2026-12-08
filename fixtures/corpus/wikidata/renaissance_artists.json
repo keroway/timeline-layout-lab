@@ -1,0 +1,15 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/renaissance_artists.tdsl","qids":"Q7814,Q37562,Q5669,Q762,Q5592,Q5597,Q47551,Q5580","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q7814:1267","lane":"main","order":0,"start":1267,"end":1337.9988021902807},
+    {"id":"span:q37562:1386","lane":"main","order":1,"start":1386,"end":1466.9988021902807},
+    {"id":"span:q5669:1445","lane":"main","order":2,"start":1445,"end":1510.9988021902807},
+    {"id":"span:q762:1452","lane":"main","order":3,"start":1452,"end":1519.9988021902807},
+    {"id":"span:q5580:1471","lane":"main","order":7,"start":1471,"end":1528.9988021902807},
+    {"id":"span:q5592:1475","lane":"main","order":4,"start":1475,"end":1564.9988021902807},
+    {"id":"span:q5597:1483","lane":"main","order":5,"start":1483,"end":1520.9988021902807},
+    {"id":"span:q47551:1488","lane":"main","order":6,"start":1488,"end":1576.9988021902807}
+  ]
+}

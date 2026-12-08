@@ -1,0 +1,71 @@
+timeline "明治・大正の首相経験者の役職" {
+  title "明治・大正の首相経験者の役職";
+  unit year;
+  range 1800..2030;
+  calendar proleptic_gregorian;
+}
+
+lane "伊藤博文" as q174971 { kind person; order 10; }
+lane "山縣有朋" as q297636 { kind person; order 20; }
+lane "大隈重信" as q243141 { kind person; order 30; }
+lane "桂太郎" as q159048 { kind person; order 40; }
+lane "西園寺公望" as q297628 { kind person; order 50; }
+lane "原敬" as q315553 { kind person; order 60; }
+
+import wikidata as wd {
+  entity Q174971 as q174971;
+  entity Q297636 as q297636;
+  entity Q243141 as q243141;
+  entity Q159048 as q159048;
+  entity Q297628 as q297628;
+  entity Q315553 as q315553;
+  policy merge_by_source;
+}
+
+map wd.q174971 to span {
+  lane q174971;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q297636 to span {
+  lane q297636;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q243141 to span {
+  lane q243141;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q159048 to span {
+  lane q159048;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q297628 to span {
+  lane q297628;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}
+
+map wd.q315553 to span {
+  lane q315553;
+  expand claim(P39);
+  start claim(P39).qualifier(P580).year;
+  end claim(P39).qualifier(P582).year ?? claim(P570).year;
+  label label@ja ?? label@en;
+}

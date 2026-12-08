@@ -1,0 +1,86 @@
+timeline "朝鮮半島の王朝" {
+    title "朝鮮半島の王朝";
+    unit year;
+    range -77..1930;
+    calendar proleptic_gregorian;
+}
+
+lane "項目" as main { kind custom; order 10; }
+
+import wikidata as wd {
+    entity Q28370 as q28370;
+    entity Q28428 as q28428;
+    entity Q28456 as q28456;
+    entity Q28084 as q28084;
+    entity Q28322 as q28322;
+    entity Q28208 as q28208;
+    entity Q28179 as q28179;
+    entity Q28233 as q28233;
+    policy merge_by_source;
+}
+
+map wd.q28370 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q28428 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q28456 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q28084 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q28322 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q28208 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q28179 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+map wd.q28233 to span {
+    lane main;
+    start claim(P571).year;
+    end claim(P576).year;
+    label label@ja ?? label@en;
+    tags ["imported"];
+} // inception/dissolved を利用
+
+

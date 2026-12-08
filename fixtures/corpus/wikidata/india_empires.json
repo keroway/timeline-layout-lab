@@ -1,0 +1,15 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/india_empires.tdsl","qids":"Q62943,Q25979,Q5257,Q11774,Q151148,Q229411,Q167639,Q33296,Q18456815","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q62943:-322","lane":"main","order":0,"start":-322,"end":-184.00119780971937},
+    {"id":"span:q151148:-300","lane":"main","order":4,"start":-300,"end":1279.9988021902807},
+    {"id":"span:q5257:-230","lane":"main","order":2,"start":-230,"end":220.99880219028063},
+    {"id":"span:q25979:30","lane":"main","order":1,"start":30,"end":375.9988021902806},
+    {"id":"span:q11774:320","lane":"main","order":3,"start":320,"end":550.9988021902806},
+    {"id":"span:q229411:1206","lane":"main","order":5,"start":1206,"end":1526.9988021902807},
+    {"id":"span:q167639:1336","lane":"main","order":6,"start":1336,"end":1646.9988021902807},
+    {"id":"span:q33296:1526","lane":"main","order":7,"start":1526,"end":1857.9988021902807}
+  ]
+}

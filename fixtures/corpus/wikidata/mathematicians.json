@@ -1,0 +1,15 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/mathematicians.tdsl","qids":"Q75655,Q7604,Q80222,Q6722,Q7091,Q42299,Q81082,Q41585","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q75655:1607","lane":"main","order":0,"start":1607,"end":1665.9988021902807},
+    {"id":"span:q7604:1707","lane":"main","order":1,"start":1707,"end":1783.9988021902807},
+    {"id":"span:q80222:1736","lane":"main","order":2,"start":1736,"end":1813.9988021902807},
+    {"id":"span:q6722:1777","lane":"main","order":3,"start":1777,"end":1855.9988021902807},
+    {"id":"span:q7091:1811","lane":"main","order":4,"start":1811,"end":1832.9988021902807},
+    {"id":"span:q42299:1826","lane":"main","order":5,"start":1826,"end":1866.9988021902807},
+    {"id":"span:q81082:1854","lane":"main","order":6,"start":1854,"end":1912.9988021902807},
+    {"id":"span:q41585:1862","lane":"main","order":7,"start":1862,"end":1943.9988021902807}
+  ]
+}

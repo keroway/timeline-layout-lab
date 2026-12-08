@@ -1,0 +1,16 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/physicists.tdsl","qids":"Q935,Q8750,Q9095,Q9021,Q937,Q7085,Q9130,Q40904,Q39246","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q935:1642","lane":"main","order":0,"start":1642,"end":1727.9988021902807},
+    {"id":"span:q8750:1791","lane":"main","order":1,"start":1791,"end":1867.9988021902807},
+    {"id":"span:q9095:1831","lane":"main","order":2,"start":1831,"end":1879.9988021902807},
+    {"id":"span:q9021:1858","lane":"main","order":3,"start":1858,"end":1947.9988021902807},
+    {"id":"span:q937:1879","lane":"main","order":4,"start":1879,"end":1955.9988021902807},
+    {"id":"span:q7085:1885","lane":"main","order":5,"start":1885,"end":1962.9988021902807},
+    {"id":"span:q9130:1887","lane":"main","order":6,"start":1887,"end":1961.9988021902807},
+    {"id":"span:q40904:1901","lane":"main","order":7,"start":1901,"end":1976.9988021902807},
+    {"id":"span:q39246:1918","lane":"main","order":8,"start":1918,"end":1988.9988021902807}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/tang_emperors.tdsl","qids":"Q9700,Q9701,Q9703,Q9738,Q9717,Q9722,Q9746,Q9749","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q9700:566","lane":"main","order":0,"start":566,"end":635.9988021902806},
+    {"id":"span:q9701:598","lane":"main","order":1,"start":598,"end":649.9988021902806},
+    {"id":"span:q9738:624","lane":"main","order":3,"start":624,"end":705.9988021902806},
+    {"id":"span:q9703:628","lane":"main","order":2,"start":628,"end":683.9988021902806},
+    {"id":"span:q9717:656","lane":"main","order":4,"start":656,"end":710.9988021902806},
+    {"id":"span:q9722:662","lane":"main","order":5,"start":662,"end":716.9988021902806},
+    {"id":"span:q9746:685","lane":"main","order":6,"start":685,"end":762.9988021902806},
+    {"id":"span:q9749:711","lane":"main","order":7,"start":711,"end":762.9988021902806}
+  ]
+}

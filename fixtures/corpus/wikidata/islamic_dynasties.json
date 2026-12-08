@@ -1,0 +1,15 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/islamic_dynasties.tdsl","qids":"Q45646,Q12536,Q171740,Q160307,Q180114,Q282428,Q3708255,Q12560,Q161205","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q12536:750","lane":"main","order":1,"start":750,"end":1258.9988021902807},
+    {"id":"span:q160307:909","lane":"main","order":3,"start":909,"end":1171.9988021902807},
+    {"id":"span:q171740:929","lane":"main","order":2,"start":929,"end":1031.9988021902807},
+    {"id":"span:q3708255:1000","lane":"main","order":6,"start":1000,"end":1308.9988021902807},
+    {"id":"span:q180114:1171","lane":"main","order":4,"start":1171,"end":1341.9988021902807},
+    {"id":"span:q282428:1250","lane":"main","order":5,"start":1250,"end":1517.9988021902807},
+    {"id":"span:q12560:1299","lane":"main","order":7,"start":1299,"end":1922.9988021902807},
+    {"id":"span:q161205:1501","lane":"main","order":8,"start":1501,"end":1736.9988021902807}
+  ]
+}

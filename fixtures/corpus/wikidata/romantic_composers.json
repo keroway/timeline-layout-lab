@@ -1,0 +1,16 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/romantic_composers.tdsl","qids":"Q7349,Q254,Q255,Q7312,Q1268,Q7351,Q1511,Q7294,Q7315","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q7349:1732","lane":"main","order":0,"start":1732,"end":1809.9988021902807},
+    {"id":"span:q254:1756","lane":"main","order":1,"start":1756,"end":1791.9988021902807},
+    {"id":"span:q255:1770","lane":"main","order":2,"start":1770,"end":1827.9988021902807},
+    {"id":"span:q7312:1797","lane":"main","order":3,"start":1797,"end":1828.9988021902807},
+    {"id":"span:q1268:1810","lane":"main","order":4,"start":1810,"end":1849.9988021902807},
+    {"id":"span:q7351:1810","lane":"main","order":5,"start":1810,"end":1856.9988021902807},
+    {"id":"span:q1511:1813","lane":"main","order":6,"start":1813,"end":1883.9988021902807},
+    {"id":"span:q7294:1833","lane":"main","order":7,"start":1833,"end":1897.9988021902807},
+    {"id":"span:q7315:1840","lane":"main","order":8,"start":1840,"end":1893.9988021902807}
+  ]
+}

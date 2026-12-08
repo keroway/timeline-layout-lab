@@ -77,6 +77,156 @@ options(
       "command": ":embed -i $input -o $output --name fixture_corpus_time_range_chart_pagination",
     },
     {
+      "input": "../fixtures/corpus/wikidata/ancient_near_east.json",
+      "output": "embed_fixture_corpus_wikidata_ancient_near_east.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_ancient_near_east",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/bakumatsu_people.json",
+      "output": "embed_fixture_corpus_wikidata_bakumatsu_people.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_bakumatsu_people",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/baroque_composers.json",
+      "output": "embed_fixture_corpus_wikidata_baroque_composers.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_baroque_composers",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/british_monarchs.json",
+      "output": "embed_fixture_corpus_wikidata_british_monarchs.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_british_monarchs",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/china_dynasties.json",
+      "output": "embed_fixture_corpus_wikidata_china_dynasties.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_china_dynasties",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/europe_states.json",
+      "output": "embed_fixture_corpus_wikidata_europe_states.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_europe_states",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/example_china_dynasties_filtered.json",
+      "output": "embed_fixture_corpus_wikidata_example_china_dynasties_filtered.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_example_china_dynasties_filtered",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/example_china_with_import.json",
+      "output": "embed_fixture_corpus_wikidata_example_china_with_import.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_example_china_with_import",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/example_officeholder_wikidata.json",
+      "output": "embed_fixture_corpus_wikidata_example_officeholder_wikidata.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_example_officeholder_wikidata",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/example_template_apply_example.json",
+      "output": "embed_fixture_corpus_wikidata_example_template_apply_example.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_example_template_apply_example",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/greek_philosophers.json",
+      "output": "embed_fixture_corpus_wikidata_greek_philosophers.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_greek_philosophers",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/impressionists.json",
+      "output": "embed_fixture_corpus_wikidata_impressionists.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_impressionists",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/india_empires.json",
+      "output": "embed_fixture_corpus_wikidata_india_empires.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_india_empires",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/islamic_dynasties.json",
+      "output": "embed_fixture_corpus_wikidata_islamic_dynasties.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_islamic_dynasties",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/korea_states.json",
+      "output": "embed_fixture_corpus_wikidata_korea_states.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_korea_states",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/mathematicians.json",
+      "output": "embed_fixture_corpus_wikidata_mathematicians.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_mathematicians",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/meiji_writers.json",
+      "output": "embed_fixture_corpus_wikidata_meiji_writers.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_meiji_writers",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/modern_philosophers.json",
+      "output": "embed_fixture_corpus_wikidata_modern_philosophers.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_modern_philosophers",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/offices_germany.json",
+      "output": "embed_fixture_corpus_wikidata_offices_germany.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_offices_germany",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/offices_japan.json",
+      "output": "embed_fixture_corpus_wikidata_offices_japan.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_offices_japan",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/offices_uk.json",
+      "output": "embed_fixture_corpus_wikidata_offices_uk.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_offices_uk",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/offices_us.json",
+      "output": "embed_fixture_corpus_wikidata_offices_us.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_offices_us",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/physicists.json",
+      "output": "embed_fixture_corpus_wikidata_physicists.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_physicists",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/renaissance_artists.json",
+      "output": "embed_fixture_corpus_wikidata_renaissance_artists.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_renaissance_artists",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/roman_emperors.json",
+      "output": "embed_fixture_corpus_wikidata_roman_emperors.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_roman_emperors",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/romantic_composers.json",
+      "output": "embed_fixture_corpus_wikidata_romantic_composers.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_romantic_composers",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/sengoku_lords.json",
+      "output": "embed_fixture_corpus_wikidata_sengoku_lords.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_sengoku_lords",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/tang_emperors.json",
+      "output": "embed_fixture_corpus_wikidata_tang_emperors.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_tang_emperors",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/tokugawa_shoguns.json",
+      "output": "embed_fixture_corpus_wikidata_tokugawa_shoguns.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_tokugawa_shoguns",
+    },
+    {
+      "input": "../fixtures/corpus/wikidata/wars_20c.json",
+      "output": "embed_fixture_corpus_wikidata_wars_20c.mbt",
+      "command": ":embed -i $input -o $output --name fixture_corpus_wikidata_wars_20c",
+    },
+    {
       "input": "../fixtures/corpus/world_wars.json",
       "output": "embed_fixture_corpus_world_wars.mbt",
       "command": ":embed -i $input -o $output --name fixture_corpus_world_wars",

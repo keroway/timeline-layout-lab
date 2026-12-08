@@ -93,8 +93,8 @@
 | 段階 | Issue | 内容 | 依存 | 状態 |
 |---|---|---|---|---|
 | 1 | [#25](https://github.com/keroway/timeline-layout-lab/issues/25) | 判定基準を事前に固定する | なし | DONE |
-| 2 | [#26](https://github.com/keroway/timeline-layout-lab/issues/26) | Wikidata 由来の実データでコーパスを拡充する | #25 | TODO |
-| 3 | [#27](https://github.com/keroway/timeline-layout-lab/issues/27) | 判定に使うコーパス集計と規模別・対比較の表を `just report` に足す | #25 | TODO |
+| 2 | [#26](https://github.com/keroway/timeline-layout-lab/issues/26) | Wikidata 由来の実データでコーパスを拡充する | #25 | DONE |
+| 3 | [#27](https://github.com/keroway/timeline-layout-lab/issues/27) | 判定に使うコーパス集計と規模別・対比較の表を `just report` に足す | #25 | DONE |
 | 4 | [#28](https://github.com/keroway/timeline-layout-lab/issues/28) | 再評価し、判定して lab を閉じる | #26, #27 | TODO |
 
 #26 と #27 は並行できる。

@@ -1,0 +1,15 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/korea_states.tdsl","qids":"Q28370,Q28428,Q28456,Q28084,Q28322,Q28208,Q28179,Q28233","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q28456:-57","lane":"main","order":2,"start":-57,"end":892.9988021902806},
+    {"id":"span:q28370:-37","lane":"main","order":0,"start":-37,"end":668.9988021902806},
+    {"id":"span:q28428:-18","lane":"main","order":1,"start":-18,"end":660.9988021902806},
+    {"id":"span:q28084:42","lane":"main","order":3,"start":42,"end":562.9988021902806},
+    {"id":"span:q28322:698","lane":"main","order":4,"start":698,"end":926.9988021902806},
+    {"id":"span:q28208:918","lane":"main","order":5,"start":918,"end":1392.9988021902807},
+    {"id":"span:q28179:1392","lane":"main","order":6,"start":1392,"end":1897.9988021902807},
+    {"id":"span:q28233:1897","lane":"main","order":7,"start":1897,"end":1910.9988021902807}
+  ]
+}

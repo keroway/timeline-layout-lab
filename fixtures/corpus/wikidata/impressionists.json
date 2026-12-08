@@ -1,0 +1,15 @@
+{
+  "adapter": "timeline-ir-subset-v2",
+  "ordering": ["lane", "start", "end", "order"],
+  "meta": {"source":"corpus-src/wikidata/impressionists.tdsl","qids":"Q40599,Q46373,Q296,Q39931,Q134741,Q175130,Q35548,Q105320","retrieved":"2026-12-08","tdsl_version":"tdsl 3.0.1"},
+  "intervals": [
+    {"id":"span:q134741:1830","lane":"main","order":4,"start":1830,"end":1903.9988021902807},
+    {"id":"span:q40599:1832","lane":"main","order":0,"start":1832,"end":1883.9988021902807},
+    {"id":"span:q46373:1834","lane":"main","order":1,"start":1834,"end":1917.9988021902807},
+    {"id":"span:q175130:1839","lane":"main","order":5,"start":1839,"end":1899.9988021902807},
+    {"id":"span:q35548:1839","lane":"main","order":6,"start":1839,"end":1906.9988021902807},
+    {"id":"span:q296:1840","lane":"main","order":2,"start":1840,"end":1926.9988021902807},
+    {"id":"span:q105320:1841","lane":"main","order":7,"start":1841,"end":1895.9988021902807},
+    {"id":"span:q39931:1841","lane":"main","order":3,"start":1841,"end":1919.9988021902807}
+  ]
+}
